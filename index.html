@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>아윤이의 Unit 02 독해·영작 클리닉 🍦</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; background: #f0f4f4; color: #2B3A3D; min-height: 100vh; display: flex; justify-content: center; padding: 20px 14px; word-break: keep-all; overflow-wrap: break-word; }
+  .wrap { width: 100%; max-width: 560px; }
+  .card { background: #fff; border-radius: 16px; padding: 26px 22px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); margin-bottom: 14px; }
+  h1 { font-size: 1.25rem; color: #2F7C83; margin-bottom: 6px; line-height: 1.5; }
+  .sub { font-size: 0.9rem; color: #6B7B7E; margin-bottom: 18px; line-height: 1.75; }
+  .logo { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .logo .mark { width: 30px; height: 30px; border-radius: 9px; background: #2F7C83; color: #fff; font-size: 1rem; font-weight: bold; display: flex; align-items: center; justify-content: center; }
+  .logo .name { font-size: 0.85rem; font-weight: bold; color: #235E64; letter-spacing: -0.2px; }
+  input[type=text] { width: 100%; padding: 13px; font-size: 1.05rem; border: 1.5px solid #DBE4E5; border-radius: 10px; }
+  .btn { display: block; width: 100%; margin-top: 14px; padding: 14px; font-size: 1.05rem; font-weight: bold; color: #fff; background: #2F7C83; border: none; border-radius: 10px; cursor: pointer; line-height: 1.45; }
+  .btn:disabled { background: #b8c4c2; cursor: default; }
+  .btn.sub-btn { background: #8fa5a1; }
+  .progress { font-size: 0.85rem; color: #6B7B7E; margin-bottom: 4px; display: flex; justify-content: space-between; }
+  .srctag { display: inline-block; font-size: 0.75rem; color: #235E64; background: #E6F1F1; border-radius: 6px; padding: 2px 8px; margin-bottom: 10px; }
+  .bar { height: 6px; background: #e3ecea; border-radius: 3px; margin-bottom: 14px; overflow: hidden; }
+  .bar > div { height: 100%; background: #2F7C83; border-radius: 3px; width: 0; transition: width .25s; }
+  .cardbox { background: #fff8e6; border: 1px solid #f2e2b3; border-radius: 12px; padding: 16px 16px; margin-bottom: 14px; font-size: 0.95rem; line-height: 1.9; color: #4a4023; }
+  .cardbox h2 { font-size: 1.02rem; color: #a07800; margin-bottom: 10px; line-height: 1.5; }
+  .cardbox .ex { display: block; background: #fffdf6; border-left: 3px solid #e5cf8a; border-radius: 6px; padding: 9px 11px; margin: 9px 0; font-size: 0.93rem; line-height: 1.85; }
+  .cardbox b { color: #8a6400; }
+  details.tip { background: #fff8e6; border: 1px solid #f2e2b3; border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; font-size: 0.9rem; line-height: 1.8; color: #6b5a1e; }
+  details.tip summary { cursor: pointer; font-weight: bold; color: #a07800; font-size: 0.85rem; }
+  details.tip .inner { margin-top: 8px; }
+  .passage { background: #eef6f6; border: 1px solid #cfe3e3; border-radius: 12px; padding: 14px 15px; margin-bottom: 13px; font-size: 0.9rem; line-height: 1.95; color: #29474a; }
+  .passage .ptitle { font-size: 0.8rem; font-weight: bold; color: #2F7C83; margin-bottom: 7px; }
+  .passage .kr { display: block; color: #6B7B7E; font-size: 0.85rem; margin-top: 3px; }
+  .qtext { font-size: 1.06rem; line-height: 1.85; margin-bottom: 16px; }
+  .qtext .kr { display: block; font-size: 0.87rem; color: #6B7B7E; margin-top: 5px; line-height: 1.7; }
+  .choice { display: block; width: 100%; text-align: left; padding: 13px 14px; margin-bottom: 9px; font-size: 1rem; background: #f6f9f8; border: 1.5px solid #DBE4E5; border-radius: 10px; cursor: pointer; line-height: 1.55; }
+  .choice:active { background: #E6F1F1; }
+  .num { color: #2F7C83; font-weight: bold; margin-right: 7px; }
+  .keyhint { font-size: 0.78rem; color: #9aa8a5; text-align: center; margin-top: 10px; }
+  .score-big { font-size: 2rem; font-weight: bold; color: #2F7C83; text-align: center; margin: 10px 0; }
+  .exp { background: #f6f9f8; border-left: 4px solid #2F7C83; border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; font-size: 0.93rem; line-height: 1.8; }
+  .exp.wrong { border-left-color: #c0392b; background: #fdf5f4; }
+  .exp b { color: #235E64; }
+  .exp.wrong .exp-head b { color: #c0392b; }
+  .exp .ans-line { display: block; font-size: 0.85rem; color: #8a6b66; margin: 4px 0 6px; }
+  .btn .cnt { display: inline-block; font-size: 0.82rem; font-weight: normal; opacity: 0.85; margin-left: 4px; }
+  .btn.done { background: #cfe0dc; color: #4d6a64; }
+  .footer { text-align: center; font-size: 0.8rem; color: #9aa8a5; padding: 8px 0 24px; line-height: 1.7; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 시작 화면 -->
+  <div class="card" id="start-card">
+    <div class="logo"><div class="mark">영</div><div class="name">영핏 지나티처</div></div>
+    <h1>아윤이의 Unit 02 독해·영작 클리닉 🍦</h1>
+    <p class="sub">개념 카드 6장 + 문제 60문항 (6영역)<br>
+    <b>Read it! 250-1 Unit 02 · Not Your Typical Ice Cream</b> 에서 빨간 표시가 있던 부분만 모았어요.<br>
+    영역마다 <b>“왜 그 답이 되는지” 개념 카드를 먼저</b> 읽고, 바로 그 유형 문제를 <b>10개씩</b> 풀어요!<br>
+    영어 문장에는 <b>한글 해석</b>을 같이 붙여 두었으니 뜻을 보면서 풀면 돼요 😊<br>
+    한 영역이 끝나면 결과를 복사해서 지나티처에게 카톡으로 보내주세요.<br>
+    푼 기록은 자동 저장되니 중간에 꺼져도 이어서 할 수 있어요.<br>
+    단어부터 차근차근 다지면 독해가 확 쉬워져요! 아윤이 화이팅 💪 이름을 입력하고 시작하세요.</p>
+    <input type="text" id="name-input" placeholder="이름을 입력하세요" maxlength="20" autocomplete="off">
+    <p class="sub" id="sec-pick-hint" style="margin:16px 0 -4px">👇 시작할 영역을 골라 주세요 (1영역부터 순서대로 푸는 걸 추천해요)</p>
+    <button class="btn sec-start" id="start-s1" data-sec="0" disabled>1영역 시작 · 문맥 속 단어 고르기 <span class="cnt">10문항</span></button>
+    <button class="btn sec-start sub-btn" id="start-s2" data-sec="1" disabled>2영역 시작 · 글의 목적·주제 찾기 <span class="cnt">10문항</span></button>
+    <button class="btn sec-start sub-btn" id="start-s3" data-sec="2" disabled>3영역 시작 · 본문에서 근거 찾기 <span class="cnt">10문항</span></button>
+    <button class="btn sec-start sub-btn" id="start-s4" data-sec="3" disabled>4영역 시작 · 공통점·차이점 비교하기 <span class="cnt">10문항</span></button>
+    <button class="btn sec-start sub-btn" id="start-s5" data-sec="4" disabled>5영역 시작 · 본문 문장 영작하기 <span class="cnt">10문항</span></button>
+    <button class="btn sec-start sub-btn" id="start-s6" data-sec="5" disabled>6영역 시작 · 패턴 문장 (make / so~that) <span class="cnt">10문항</span></button>
+    <p class="keyhint" id="sec-done-note" style="margin-top:12px"></p>
+  </div>
+
+  <!-- 이어하기 화면 -->
+  <div class="card hidden" id="resume-card">
+    <div class="logo"><div class="mark">영</div><div class="name">영핏 지나티처</div></div>
+    <h1>이어서 풀 수 있어요! 🔄</h1>
+    <p class="sub" id="resume-info"></p>
+    <button class="btn" id="resume-btn">이어서 하기</button>
+    <button class="btn sub-btn" id="restart-btn">처음부터 다시 하기</button>
+  </div>
+
+  <!-- 개념 카드 화면 -->
+  <div class="card hidden" id="cards-card">
+    <div class="progress"><span id="card-num"></span><span id="card-sec"></span></div>
+    <div class="bar"><div id="card-bar"></div></div>
+    <div class="cardbox" id="cardbox"></div>
+    <button class="btn" id="card-next">개념 확인 끝! 문제 10개 풀러 가기 →</button>
+    <button class="btn sub-btn" id="card-skip">카드 건너뛰고 바로 문제 풀기</button>
+  </div>
+
+  <!-- 문제 화면 -->
+  <div class="card hidden" id="quiz-card">
+    <div class="progress"><span id="prog-num"></span><span id="prog-pct"></span></div>
+    <div class="bar"><div id="bar-fill"></div></div>
+    <span class="srctag" id="srctag"></span>
+    <div class="passage hidden" id="passagebox"></div>
+    <details class="tip" id="tipbox"><summary>💡 개념 카드 다시 보기 (헷갈리면 눌러요)</summary><div class="inner" id="tipinner"></div></details>
+    <div class="qtext" id="qtext"></div>
+    <div id="choices"></div>
+    <p class="keyhint" id="keyhint">숫자키 1~4로도 선택할 수 있어요</p>
+  </div>
+
+  <!-- 영역별 결과 화면 -->
+  <div class="card hidden" id="sec-result-card">
+    <div class="logo"><div class="mark">영</div><div class="name">영핏 지나티처</div></div>
+    <h1 id="sec-result-title"></h1>
+    <div class="score-big" id="sec-score"></div>
+    <p class="sub" id="sec-wrong" style="text-align:center"></p>
+    <button class="btn" id="sec-copy-btn"></button>
+    <button class="btn" id="next-sec-btn" style="background:#38699e"></button>
+    <button class="btn sub-btn" id="pick-sec-btn">다른 영역 고르기 →</button>
+    <div id="total-block" class="hidden" style="margin-top:22px; border-top:2px dashed #DBE4E5; padding-top:18px">
+      <p class="sub" style="text-align:center; margin-bottom:4px">🏆 전체 최종 결과</p>
+      <div class="score-big" id="total-score"></div>
+      <p class="sub" id="total-detail" style="text-align:center"></p>
+      <button class="btn" id="total-copy-btn">전체 결과 복사 (카톡용)</button>
+    </div>
+    <div style="margin-top:20px">
+      <p class="sub" style="margin-bottom:10px">📝 이 영역 해설 — 틀린 문제 위주로 꼭 읽어보세요!</p>
+      <div id="sec-explanations"></div>
+    </div>
+  </div>
+
+  <div class="footer">영핏 지나티처 · Not Your Typical Ice Cream 완전 정복! 아윤이 화이팅 🍦</div>
+</div>
+
+<script>
+"use strict";
+
+/* ══════ 결과 기록 (영핏 공통) ══════ */
+var ENGFIT_SUBMIT_URL = "https://script.google.com/macros/s/AKfycbz5IC3cEtaBGW10qZhrjwtjdtGugmcmYb4ZTHS4k-1LOqTRYzW-LfoAPyFB_ShjAqNp/exec";
+async function engfitSubmit(r) {
+  var body = JSON.stringify(r);
+  try {
+    var res = await fetch(ENGFIT_SUBMIT_URL, { method: "POST", body: body });
+    var j = await res.json();
+    return j.ok === true;
+  } catch (e) {
+    try {
+      await fetch(ENGFIT_SUBMIT_URL, { method: "POST", mode: "no-cors", body: body });
+      return true;
+    } catch (e2) { return false; }
+  }
+}
+
+/* ══════ 개념 카드 ══════ */
+var TIPS = {};
+
+var C1 = "1. 문맥 속 단어 고르기 — 빈칸 '앞뒤'가 정답을 알려줘요";
+var C2 = "2. 글의 목적·주제 찾기 — '왜 썼나'를 물어요";
+var C3 = "3. 본문에서 근거 찾기 — 손가락으로 그 줄을 짚어요";
+var C4 = "4. 공통점(compare) vs 차이점(contrast)";
+var C5 = "5. 본문 문장 영작 — 빠뜨린 낱말 채우기";
+var C6 = "6. 패턴 문장 — make + 목적어 + 형용사 / so ~ that";
+
+TIPS[C1] =
+"단어 시험지에서 <b>melt</b> 자리에 vendor를, <b>naturally</b> 자리에 melt를 썼던 부분이에요. 단어 뜻은 거의 다 알고 있었으니까, <b>넣을 자리만 정확히 찾는 연습</b>만 하면 돼요! 🍦<span class='ex'>내가 쓴 답 &nbsp;Ice cubes <s>vendor</s> quickly on a hot day. ✗<br>바른 답 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Ice cubes <b>melt</b> quickly on a hot day. ○<br><span style='color:#6B7B7E'>(더운 날에 얼음은 빨리 녹는다.)</span></span>👉 빈칸 문제는 <b>3단계</b>로 풀어요.<span class='ex'><b>① 빈칸이 무슨 품사 자리인지 본다</b><br>Ice cubes ______ quickly. → 주어(Ice cubes) 뒤 = <b>동사 자리</b><br>&nbsp;&nbsp;→ vendor(노점상, 명사)는 애초에 들어갈 수 없어요!<br><br><b>② 우리말 해석을 붙여 본다</b><br>“얼음은 더운 날 빨리 ______.” → ‘녹는다’ = <b>melt</b> ✅<br><br><b>③ 넣고 다시 읽어 본다</b><br>Ice cubes melt quickly on a hot day. → 자연스러워요 ✅</span>⭐ 이번 Unit에서 꼭 알아야 할 단어들을 <b>품사별</b>로 묶어 볼게요.<span class='ex'><b>동사 (∼하다)</b><br>melt 녹다 &nbsp;/&nbsp; tease 놀리다 &nbsp;/&nbsp; churn 휘젓다<br>wave 흔들다 &nbsp;/&nbsp; grow 자라다 &nbsp;/&nbsp; serve 제공하다<br><br><b>명사 (이름)</b><br>vendor 노점상 &nbsp;/&nbsp; grasp 손아귀 &nbsp;/&nbsp; ingredient 재료<br>region 지역 &nbsp;/&nbsp; root 뿌리 &nbsp;/&nbsp; scoop 국자 &nbsp;/&nbsp; type 종류<br><br><b>형용사 (어떤)</b><br>typical 전형적인 &nbsp;/&nbsp; traditional 전통적인 &nbsp;/&nbsp; unique 독특한<br>memorable 기억에 남는 &nbsp;/&nbsp; chewy 쫄깃한 &nbsp;/&nbsp; thick 걸쭉한<br>hard 딱딱한 &nbsp;/&nbsp; soft 부드러운 &nbsp;/&nbsp; regular 보통의<br><br><b>부사 (∼하게)</b><br>naturally 자연적으로 &nbsp;/&nbsp; quickly 빠르게 &nbsp;/&nbsp; slowly 천천히<br>easily 쉽게</span>⭐ <b>-ly로 끝나면 부사</b>예요. 부사는 <b>동사를 꾸며 주는 자리</b>에 들어갑니다.<span class='ex'>Salep grows <b>naturally</b> in Turkey. &nbsp;(자연적으로 자란다)<br>&nbsp;&nbsp;→ grows(동사)를 꾸미니까 <b>-ly 부사</b> 자리 ✅<br>&nbsp;&nbsp;→ 여기에 melt(동사)를 넣으면 동사가 두 개가 되어 버려요 ✗</span>⭐ 철자도 함께 잡아요. 시험지에서 살짝 아쉬웠던 세 개! ✏️<span class='ex'>재료 → <s>ingredinent</s> ✗ &nbsp;<b>ingredient</b> ○ &nbsp;(in-gre-di-ent, 4덩어리)<br>지역 → <s>regio</s> ✗ &nbsp;<b>region</b> ○ &nbsp;(끝에 <b>n</b>!)<br>흔들다 → <s>shake</s> ✗ &nbsp;<b>wave</b> ○ &nbsp;(shake는 ‘흔들어 섞다’, wave는 ‘손·물건을 살랑살랑 흔들다’)</span>💡 빈칸을 만나면 무조건 <b>“여기 품사가 뭐지?”</b> 부터 물어보세요 🔎";
+
+TIPS[C2] =
+"Comprehension 5번 <b>Purpose(목적)</b> 문제에서 <s>to encourage people to visit Turkey</s>를 골랐던 부분이에요. Turkey라는 단어가 글에 나오긴 하죠! 그 함정을 같이 깨 볼게요 🎯<span class='ex'>내가 고른 답 &nbsp;<s>to encourage people to visit Turkey</s> ✗<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style='color:#6B7B7E'>(사람들에게 터키를 방문하라고 권하려고)</span><br>바른 답 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>to introduce a unique type of ice cream</b> ○<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style='color:#6B7B7E'>(독특한 종류의 아이스크림을 소개하려고)</span></span>👉 <b>Purpose(목적)</b>는 “글쓴이가 <b>왜</b> 이 글을 썼을까?”를 묻는 문제예요.<br>&nbsp;&nbsp;&nbsp;<b>Main Idea(주제)</b>는 “이 글은 <b>무엇에 대한</b> 글일까?”를 묻고요.<span class='ex'>❌ <b>함정 1 — 글에 나온 단어가 들어 있으면 정답 같아 보여요</b><br>Turkey는 글에 계속 나오지만, 글쓴이가 여행을 권하는 글은 아니에요.<br><br>❌ <b>함정 2 — 글의 한 부분만 말하는 보기</b><br>“to encourage people to eat more ice cream”은 마지막 한 줄 느낌일 뿐이에요.<br><br>❌ <b>함정 3 — 글에 없는 비교</b><br>“why dondurma is better than regular ice cream”<br>글은 ‘<b>다르다</b>’고 했지 ‘<b>더 좋다</b>’고 한 적이 없어요!</span>⭐ 목적·주제 문제를 푸는 <b>3단계 방법</b>이에요.<span class='ex'><b>① 첫 문장과 마지막 문장을 먼저 읽어요</b><br>첫 문장: In Turkey, people eat a <b>unique kind of ice cream</b> called dondurma.<br>&nbsp;&nbsp;<span style='color:#6B7B7E'>(터키에서 사람들은 돈두르마라는 독특한 아이스크림을 먹는다.)</span><br>→ 여기서 이미 ‘독특한 아이스크림 소개’라고 알려 주고 있어요!<br><br><b>② 글 전체에서 계속 나오는 말(반복어)을 찾아요</b><br>dondurma, ice cream, unique … → 이게 글의 <b>중심 소재</b>예요.<br><br><b>③ 보기를 하나씩 지워요</b><br>‘글 전체’를 담고 있는 보기 하나만 남깁니다.</span>⭐ 목적 문제 보기에 자주 나오는 <b>to부정사 표현</b>을 외워 두면 편해요.<span class='ex'><b>to introduce</b> ~ &nbsp;→ ~를 소개하려고 (설명하는 글)<br><b>to explain</b> ~ &nbsp;&nbsp;&nbsp;&nbsp;→ ~를 설명하려고<br><b>to encourage</b> ~ → ~하라고 권하려고 (광고·설득하는 글)<br><b>to compare</b> ~ &nbsp;&nbsp;&nbsp;→ ~를 비교하려고<br><b>to advertise</b> ~ &nbsp;→ ~를 광고하려고</span>💡 <b>“이 글은 소개하는 글일까, 설득하는 글일까?”</b> 이 한 가지만 먼저 정하면 반이 풀려요 🔑";
+
+TIPS[C3] =
+"Read and Check 2번과 Fill in the blanks에서 아쉬웠던 부분이에요. 세부 내용 문제는 <b>기억으로 풀면 안 되고, 본문 줄을 찾아야</b> 해요! 🔍<span class='ex'>문제 &nbsp;Dondurma is usually eaten with a knife and fork. (T / F)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style='color:#6B7B7E'>(돈두르마는 보통 나이프와 포크로 먹는다.)</span><br>본문 &nbsp;But <b>maras dondurmasi</b> is so thick that <b>sometimes</b> it's eaten using a knife and fork!<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style='color:#6B7B7E'>(하지만 마라스 돈두르마시는 너무 걸쭉해서 <b>가끔</b> 나이프와 포크로 먹는다.)</span><br>정답 &nbsp;<b>F (거짓)</b> ○</span>👉 왜 F일까요? <b>두 글자</b>가 다르기 때문이에요.<span class='ex'>① <b>usually(보통)</b> ↔ 본문은 <b>sometimes(가끔)</b> — 횟수가 달라요!<br>② <b>Dondurma(전체)</b> ↔ 본문은 <b>maras dondurmasi(한 종류만)</b> — 범위가 달라요!<br><br>본문은 오히려 이렇게 말해요 👇<br><b>Dondurma is usually served in a cone.</b> (돈두르마는 보통 콘에 담아 준다.)</span>⭐ 시험이 좋아하는 <b>바꿔치기 함정 4가지</b>예요. 이것만 조심해요!<span class='ex'>🚨 <b>횟수를 바꾸기</b><br>usually(보통) ↔ sometimes(가끔) ↔ always(항상) ↔ never(전혀)<br><br>🚨 <b>범위를 넓히기</b><br>maras dondurmasi(한 종류) → dondurma(전체)로 슬쩍 바꿔요<br><br>🚨 <b>주인공을 바꾸기</b><br>salep이 한 일을 dondurma가 한 것처럼 써요<br><br>🚨 <b>글에 없는 말 넣기</b><br>who invented it(누가 발명했는지) → 본문에 아예 없어요!</span>⭐ <b>NOT 문제</b>는 특히 천천히 읽어요. ‘틀린 것’을 고르는 문제예요!<span class='ex'>Which is <b>NOT</b> true about salep? → 맞는 것 3개를 지우고 남은 하나!<br>What is <b>NOT</b> mentioned about dondurma? → 본문에 <b>없는</b> 것을 고르기<br><br>👉 보기 옆에 본문 줄 번호를 적어 두면, 못 적은 보기가 바로 정답이에요 ✏️</span>⭐ 빈칸 채우기(Fill in the blanks)도 마찬가지예요. <b>본문 문장을 그대로 가져와요</b>.<span class='ex'>내가 쓴 답 &nbsp;They like to tease customers by <s>sticking</s>. ✗<br>본문 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;… by sticking the dondurma at the end of their long scoop<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;and <b>waving</b> it in and out of their customers' grasp<br>바른 답 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;by <b>waving</b> the ice cream around ○<br><br>👉 문제에 <b>around(이리저리)</b>가 있었죠? 그게 <b>흔든다(waving)</b>는 신호였어요!</span>💡 세부 내용 문제는 <b>“본문 몇 번째 줄?”</b> 을 스스로에게 물어보세요 📖";
+
+TIPS[C4] =
+"Skill Focus의 Step 1에서 <b>compare</b>와 <b>contrast</b>를 서로 반대로 체크했던 부분이에요. 여기만 잡으면 Step 2·3이 전부 풀려요! ⚖️<span class='ex'>내가 고른 답<br>&nbsp;&nbsp;contrast → <s>similar</s> ✗ &nbsp;/&nbsp; compare → <s>different</s> ✗<br>바른 답<br>&nbsp;&nbsp;<b>contrast → different</b> ○ &nbsp;/&nbsp; <b>compare → similar</b> ○</span>👉 두 단어를 <b>소리로</b> 외우면 절대 안 헷갈려요.<span class='ex'><b>com</b>pare — ‘<b>콤</b>’ = <b>공</b>통점 &nbsp;(같은 점 찾기 = <b>similar</b>)<br>con<b>tra</b>st — ‘<b>트라</b>’ = 트<b>다</b>, 다르다 &nbsp;(다른 점 찾기 = <b>different</b>)<br><br>When you <b>compare</b> two things, you check how they are <b>similar</b>.<br><span style='color:#6B7B7E'>(두 가지를 비교할 때는 어떻게 <b>비슷한지</b> 확인한다.)</span><br>When you <b>contrast</b> two things, you check how they are <b>different</b>.<br><span style='color:#6B7B7E'>(두 가지를 대조할 때는 어떻게 <b>다른지</b> 확인한다.)</span></span>⭐ 이제 이 글의 두 주인공을 <b>표로</b> 정리해 볼게요. 이 표가 곧 정답표예요! 📋<span class='ex'><b>Regular ice cream (보통 아이스크림)</b><br>· It is <b>soft</b>. (부드럽다)<br>· It <b>melts quickly</b>. (빨리 녹는다)<br>· It doesn't contain salep. (살렙이 안 들어 있다)<br>· Vendors just hand it to customers. (그냥 건네준다)<br><br><b>Both (둘 다)</b><br>· They are loved by many people. (많은 사람이 좋아한다)<br>· They are made <b>using milk and sugar</b>. (우유와 설탕으로 만든다)<br>· They are often <b>served in a cone</b>. (콘에 담아 준다)<br><br><b>Dondurma (돈두르마)</b><br>· It <b>melts slowly</b>. (천천히 녹는다)<br>· It is <b>hard and chewy</b>. (딱딱하고 쫄깃하다)<br>· It contains salep. (살렙이 들어 있다)<br>· Vendors often <b>tease their customers</b>. (손님을 놀린다)</span>⭐ <b>melts quickly ↔ melts slowly</b> 는 정반대 짝이에요. 헷갈리면 첫 문단으로!<span class='ex'><b>Typical</b> ice cream is soft and melts <b>quickly</b>.<br><span style='color:#6B7B7E'>(보통 아이스크림은 부드럽고 빨리 녹는다.)</span><br>However, <b>dondurma</b> is chewy, hard, and <b>slow to melt</b>!<br><span style='color:#6B7B7E'>(하지만 돈두르마는 쫄깃하고 딱딱하고 천천히 녹는다!)</span></span>⭐ 마지막으로 <b>more + 명사 + than</b> (비교급)이에요. B-2번에서 <s>hard</s>라고 썼던 자리!<span class='ex'>내가 쓴 답 &nbsp;It contains <s>hard</s> salep than other kinds. ✗<br>바른 답 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;It contains <b>more</b> salep than other kinds, so it is very thick. ○<br><span style='color:#6B7B7E'>(그것은 다른 종류보다 <b>더 많은</b> 살렙이 들어 있어서 아주 걸쭉하다.)</span><br><br>👉 <b>than(∼보다)</b> 이 보이면 그 앞은 <b>비교하는 말</b> 자리예요!<br>&nbsp;&nbsp;&nbsp;양이 더 많다 → <b>more</b> &nbsp;/&nbsp; 양이 더 적다 → <b>less</b><br>&nbsp;&nbsp;&nbsp;본문에도 그대로 있어요 👉 has <b>more</b> salep <b>than</b> others</span>💡 <b>than이 보이면 more!</b> 이 반사신경만 만들어 두면 돼요 ⚡";
+
+TIPS[C5] =
+"문장 쓰기에서 낱말 하나씩 빠뜨렸던 자리예요. 뜻은 다 알고 있었으니 <b>끝까지 다 쓰는 습관</b>만 만들면 만점이에요! ✍️<span class='ex'>내가 쓴 답 &nbsp;It makes Turkish ice <s>cream</s> ______. ✗ (뒤가 비었어요)<br>바른 답 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;It makes Turkish ice cream <b>hard and thick</b>. ○<br><span style='color:#6B7B7E'>(그것은 터키 아이스크림을 딱딱하고 걸쭉하게 만든다.)</span></span>👉 본문 핵심 문장 <b>7개</b>를 통째로 익혀 볼게요. 이게 영작의 재료예요! 🧱<span class='ex'><b>① 소개하기</b><br>In <b>Turkey</b>, people eat a unique kind of ice cream called dondurma.<br><span style='color:#6B7B7E'>(터키에서 사람들은 돈두르마라는 독특한 아이스크림을 먹는다.)</span><br><br><b>② 재료 말하기</b><br>It is made using milk and sugar, just like <b>regular</b> ice cream.<br><span style='color:#6B7B7E'>(그것은 <b>보통</b> 아이스크림처럼 우유와 설탕으로 만들어진다.)</span><br><br><b>③ 효과 말하기</b><br>It makes Turkish ice cream <b>hard and thick</b>.<br><span style='color:#6B7B7E'>(그것은 터키 아이스크림을 딱딱하고 걸쭉하게 만든다.)</span><br><br><b>④ 담는 방법</b><br>Dondurma is usually served in a <b>cone</b>, similar to regular ice cream.<br><span style='color:#6B7B7E'>(돈두르마는 보통 보통 아이스크림처럼 콘에 담아 제공된다.)</span><br><br><b>⑤ 먹는 방법</b><br>But maras dondurmasi is so thick that sometimes it's eaten using a knife <b>and</b> fork!<br><span style='color:#6B7B7E'>(하지만 마라스 돈두르마시는 너무 걸쭉해서 가끔 나이프와 포크로 먹는다!)</span><br><br><b>⑥ 감상 말하기</b><br>This entertaining performance makes for an even more memorable ice <b>cream experience</b>.<br><span style='color:#6B7B7E'>(이 재미있는 공연은 훨씬 더 기억에 남는 아이스크림 경험을 만들어 준다.)</span><br><br><b>⑦ 권유하기</b><br>So why not give dondurma a try if you ever find yourself in Turkey?<br><span style='color:#6B7B7E'>(그러니 터키에 가게 되면 돈두르마를 한번 먹어 보는 건 어때요?)</span></span>⭐ 아윤이가 자주 빠뜨리는 <b>세 곳</b>을 콕 집어 볼게요. 🎯<span class='ex'>🔴 <b>and로 이어지는 두 번째 낱말</b><br>hard <b>and</b> thick / a knife <b>and</b> fork / hard <b>and</b> chewy<br>→ and 뒤를 안 쓰면 문장이 미완성이에요!<br><br>🔴 <b>두 낱말이 한 덩어리인 말</b><br>ice <b>cream</b> / cream <b>experience</b> / <b>similar to</b><br>→ ice까지만 쓰고 멈추지 않기!<br><br>🔴 <b>비교 대상</b><br>just like <b>regular ice cream</b> / <b>similar to</b> regular ice cream<br>→ ‘무엇과’ 비교하는지 끝까지 써 주기</span>⭐ 낱말 배열 문제는 <b>순서 공식</b>으로 풀어요.<span class='ex'><b>주어 → 동사 → 나머지</b> 순으로 자리를 잡아요.<br><br>[ is usually served / in a cone, / Dondurma / similar to / regular ice cream ]<br>① 주어 찾기 → <b>Dondurma</b><br>② 동사 찾기 → <b>is usually served</b><br>③ 어디에? → <b>in a cone,</b><br>④ 무엇과 비슷하게? → <b>similar to regular ice cream</b><br>👉 Dondurma is usually served in a cone, similar to regular ice cream. ✅</span>💡 쓰고 나서 <b>“마침표까지 왔나?”</b> 한 번만 확인하면 실수가 사라져요 ✅";
+
+TIPS[C6] =
+"패턴 쓰기에서 <s>This movie makes me scary</s> 라고 썼던 부분이에요. 아주 아까웠어요! <b>딱 한 글자</b>만 바꾸면 완벽해져요 🎬<span class='ex'>내가 쓴 답 &nbsp;This movie makes me <s>scary</s>. ✗<br>바른 답 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;This movie makes me <b>scared</b>. ○<br><span style='color:#6B7B7E'>(이 영화는 나를 무섭게 만든다.)</span></span>👉 <b>패턴 1 · make + 목적어 + 형용사</b> = “∼를 …하게 만들다”<span class='ex'>The cold weather makes <b>me</b> <b>tired</b>. &nbsp;<span style='color:#6B7B7E'>(추운 날씨는 나를 피곤하게 만든다.)</span><br>Salep makes <b>Turkish ice cream</b> <b>hard</b>. &nbsp;<span style='color:#6B7B7E'>(살렙은 터키 아이스크림을 딱딱하게 만든다.)</span><br>It makes <b>Turkish ice cream</b> <b>hard and thick</b>.<br><br>👉 자리 순서: <b>make + [누구/무엇] + [어떤 상태]</b><br>&nbsp;&nbsp;&nbsp;마지막 자리에는 <b>형용사</b>가 와요. 명사·부사가 아니에요!</span>⭐ 여기서 제일 중요한 것 — <b>-ed 와 -ing 의 방향</b>이에요! 🔄<span class='ex'><b>-ed = 사람이 그렇게 느껴요 (받는 쪽)</b><br>I am <b>scared</b>. &nbsp;(나는 무서워요)<br>I am <b>bored</b>. &nbsp;&nbsp;(나는 지루해요)<br>I am <b>excited</b>. (나는 신나요)<br>I am <b>tired</b>. &nbsp;&nbsp;(나는 피곤해요)<br><br><b>-ing = 사물이 그런 느낌을 줘요 (주는 쪽)</b><br>The movie is <b>scary</b>. &nbsp;&nbsp;&nbsp;(그 영화는 무서워요)<br>The book is <b>boring</b>. &nbsp;&nbsp;(그 책은 지루해요)<br>The game is <b>exciting</b>. (그 경기는 신나요)<br>The show is <b>entertaining</b>. (그 공연은 재미있어요)</span>⭐ 그래서 <b>makes me</b> 뒤에는 <b>사람이 느끼는 쪽</b>이 와요!<span class='ex'>This movie makes <b>me</b> <b>scared</b>. ✅ &nbsp;(내가 무서움을 느껴요)<br><s>This movie makes me scary.</s> ✗ &nbsp;(내가 남을 무섭게 하는 사람이 돼요 😅)<br><br>The game makes me <b>excited</b>. ✅<br>The class makes me <b>bored</b>. ✅</span>👉 <b>패턴 2 · so + 형용사 + that + 주어 + 동사</b> = “너무 …해서 ∼하다”<span class='ex'>The soup is <b>so</b> hot <b>that</b> I can't eat it.<br><span style='color:#6B7B7E'>(그 수프는 너무 뜨거워서 나는 먹을 수 없다.)</span><br><br>She is <b>so</b> tired <b>that</b> she fell asleep immediately.<br><span style='color:#6B7B7E'>(그녀는 너무 피곤해서 즉시 잠들었다.)</span><br><br>Maras dondurmasi is <b>so</b> thick <b>that</b> sometimes it's eaten using a knife and fork!<br><span style='color:#6B7B7E'>(마라스 돈두르마시는 너무 걸쭉해서 가끔 나이프와 포크로 먹는다!)</span></span>⭐ so ~ that 문장은 <b>두 칸을 채우는 문제</b>로 자주 나와요.<span class='ex'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>so</b> &nbsp;+ &nbsp;[형용사] &nbsp;+ &nbsp;<b>that</b> &nbsp;+ &nbsp;[주어 + 동사]<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↑너무 &nbsp;&nbsp;&nbsp;↑어떤 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↑그래서 &nbsp;&nbsp;&nbsp;↑결과<br><br>⚠️ so 뒤에는 <b>형용사</b>만! &nbsp;that 뒤에는 <b>완전한 문장</b>이 와야 해요.</span>💡 마지막 점검 두 가지 👉 ① <b>내가 느끼면 -ed</b> &nbsp;② <b>so 뒤 형용사, that 뒤 문장</b> ✅";
+
+/* ══════ 지문 ══════ */
+var PG = "<div class='ptitle'>📖 Not Your Typical Ice Cream (본문 · 해석 포함)</div>" +
+"In Turkey, people eat a unique kind of ice cream called <i>dondurma</i>. Typical ice cream is soft and melts quickly. However, <i>dondurma</i> is chewy, hard, and slow to melt!" +
+"<span class='kr'>터키에서 사람들은 돈두르마라고 불리는 독특한 종류의 아이스크림을 먹는다. 보통 아이스크림은 부드럽고 빨리 녹는다. 하지만 돈두르마는 쫄깃하고 딱딱하며 천천히 녹는다!</span><br><br>" +
+"<i>Dondurma</i>, meaning “frozen” or “freezing,” is traditional Turkish ice cream. It is made using milk and sugar, just like regular ice cream. But it also has a special ingredient: salep. Salep is the root of a wild orchid that grows naturally in Turkey. It makes Turkish ice cream hard and thick. <i>Maras dondurmasi</i>, a type of <i>dondurma</i> from the Kahramanmaras region, has more salep than others. <i>Dondurma</i> is usually served in a cone, similar to regular ice cream. But <i>maras dondurmasi</i> is so thick that sometimes it's eaten using a knife and fork!" +
+"<span class='kr'>‘언’ 또는 ‘얼고 있는’이라는 뜻의 돈두르마는 전통적인 터키 아이스크림이다. 그것은 보통 아이스크림처럼 우유와 설탕을 사용해 만들어진다. 하지만 특별한 재료도 들어간다: 살렙. 살렙은 터키에서 자연적으로 자라는 야생 난초의 뿌리이다. 그것은 터키 아이스크림을 딱딱하고 걸쭉하게 만든다. 카흐라만마라슈 지역에서 온 돈두르마의 한 종류인 마라스 돈두르마시는 다른 것들보다 살렙이 더 많이 들어 있다. 돈두르마는 보통 아이스크림과 비슷하게 콘에 담아 제공된다. 하지만 마라스 돈두르마시는 너무 걸쭉해서 가끔 나이프와 포크로 먹기도 한다!</span><br><br>" +
+"All over Turkey, you can easily find towers of stacked ice cream cones and a vendor using a long metal scoop to churn <i>dondurma</i>. But don't expect Turkish ice cream vendors to just hand you your cone like other ice cream vendors! They love to tease their customers by sticking the <i>dondurma</i> at the end of their long scoop and waving it in and out of their customers' grasp a few times before giving it to them. This entertaining performance makes for an even more memorable ice cream experience." +
+"<span class='kr'>터키 어디에서나 높이 쌓인 아이스크림 콘 탑과 긴 금속 국자로 돈두르마를 휘젓는 노점상을 쉽게 볼 수 있다. 하지만 터키 아이스크림 노점상이 다른 노점상들처럼 콘을 그냥 건네줄 거라고 기대하지 마라! 그들은 긴 국자 끝에 돈두르마를 붙인 뒤, 손님에게 주기 전에 손님의 손아귀 안팎으로 몇 번 흔들며 손님을 놀리기를 아주 좋아한다. 이 재미있는 공연은 훨씬 더 기억에 남는 아이스크림 경험을 만들어 준다.</span><br><br>" +
+"There's always some room for ice cream. So why not give <i>dondurma</i> a try if you ever find yourself in Turkey?" +
+"<span class='kr'>아이스크림 들어갈 배는 언제나 있는 법이다. 그러니 언젠가 터키에 가게 된다면 돈두르마를 한번 먹어 보는 건 어떨까?</span>";
+
+var PG2 = "<div class='ptitle'>📖 짧은 지문 (해석 포함)</div>" +
+"<i>Dondurma</i>, meaning “frozen” or “freezing,” is traditional Turkish ice cream. It is made using milk and sugar, just like regular ice cream. But it also has a special ingredient: salep. Salep is the root of a wild orchid that grows naturally in Turkey. It makes Turkish ice cream hard and thick." +
+"<span class='kr'>‘언’ 또는 ‘얼고 있는’이라는 뜻의 돈두르마는 전통적인 터키 아이스크림이다. 그것은 보통 아이스크림처럼 우유와 설탕을 사용해 만들어진다. 하지만 특별한 재료도 들어간다: 살렙. 살렙은 터키에서 자연적으로 자라는 야생 난초의 뿌리이다. 그것은 터키 아이스크림을 딱딱하고 걸쭉하게 만든다.</span>";
+
+/* ══════ 문제 ══════ */
+var ALL = [
+
+/* ───── 1영역 · C1 문맥 속 단어 고르기 (Q1~Q10) ───── */
+{"src":C1,"q":"빈칸에 알맞은 것을 고르세요.<br><br>Ice cubes ______ quickly on a hot day.<span class='kr'>(더운 날에는 얼음이 빨리 녹는다.)</span>","choices":["melt","vendor","grasp","region"],"answer":"melt","exp":"정답은 <b>melt</b> ✅<br>· 단어 시험지에서 여기에 <s>vendor</s>라고 썼던 자리예요. 뜻을 몰라서가 아니라 <b>자리를 잘못 찾은 것</b>이었어요!<br>· 빈칸은 주어(Ice cubes) 바로 뒤 → <b>동사 자리</b>예요. vendor(노점상)·grasp(손아귀)·region(지역)은 전부 <b>명사</b>라서 들어갈 수 없어요.<br>· 해석해 보면 “얼음이 빨리 ______” → <b>녹는다(melt)</b> ✅<br>· 앞으로 빈칸을 보면 <b>“여기 품사가 뭐지?”</b>부터 물어보기로 해요 🧊"},
+{"src":C1,"q":"빈칸에 알맞은 것을 고르세요.<br><br>Salep is the root of a wild orchid that grows ______ in Turkey.<span class='kr'>(살렙은 터키에서 자연적으로 자라는 야생 난초의 뿌리이다.)</span>","choices":["naturally","natural","nature","melt"],"answer":"naturally","exp":"정답은 <b>naturally</b> ✅<br>· 빈칸 앞이 <b>grows(자란다)</b>라는 동사죠? <b>동사를 꾸며 주는 말은 부사</b>예요.<br>· 부사는 대부분 <b>-ly</b>로 끝나요 → natural(형용사) + ly = <b>naturally</b>(부사) ✅<br>· nature는 ‘자연’이라는 <b>명사</b>, natural은 ‘자연의’라는 <b>형용사</b>라서 여기엔 못 들어가요.<br>· melt는 동사인데, grows라는 동사가 이미 있으니 두 개가 겹쳐요 ✗ 🌱"},
+{"src":C1,"q":"빈칸에 알맞은 것을 고르세요.<br><br>The new documentary features ______ made wonders.<span class='kr'>(그 새 다큐멘터리는 자연적으로 만들어진 경이로운 것들을 다룬다.)</span>","choices":["naturally","easily","hardly","slowly"],"answer":"naturally","exp":"정답은 <b>naturally</b> ✅<br>· Vocabulary Practice A의 5번 문제예요. 해석이 열쇠예요!<br>· ‘<b>자연적으로</b> 만들어진’ = <b>naturally</b> made ✅<br>· easily(쉽게) made는 ‘쉽게 만들어진’, slowly(천천히) made는 ‘천천히 만들어진’이라 뜻이 달라져요.<br>· hardly는 ‘거의 ∼않다’라는 뜻이라 더욱 안 맞아요 (hard와 헷갈리기 쉬우니 주의!) 🌋"},
+{"src":C1,"q":"빈칸에 알맞은 것을 고르세요.<br><br>______ rubber ducks are yellow.<span class='kr'>(전형적인 고무 오리는 노란색이다.)</span>","choices":["Typical","Traditional","Memorable","Unique"],"answer":"Typical","exp":"정답은 <b>Typical</b> ✅<br>· <b>typical</b> = 전형적인, 보통의 (= 우리가 흔히 떠올리는 그 모습)<br>· 나머지도 다 아는 단어죠? 뜻만 정확히 갈라 두면 돼요.<br>&nbsp;&nbsp;traditional 전통적인 &nbsp;/&nbsp; memorable 기억에 남는 &nbsp;/&nbsp; unique 독특한<br>· 본문 첫 문단에도 나와요 👉 <b>Typical</b> ice cream is soft and melts quickly. 🦆"},
+{"src":C1,"q":"빈칸에 알맞은 것을 고르세요.<br><br>There are many street ______s selling fruit.<span class='kr'>(과일을 파는 거리의 노점상이 많이 있다.)</span>","choices":["vendor","scoop","root","type"],"answer":"vendor","exp":"정답은 <b>vendor</b> ✅<br>· <b>vendor</b> = 노점상, 파는 사람. 뒤에 <b>selling fruit(과일을 파는)</b>이 있으니 <b>사람</b>이 들어갈 자리예요!<br>· scoop(국자)·root(뿌리)·type(종류)은 사람이 아니라 물건·개념이에요.<br>· 본문에도 나와요 👉 a <b>vendor</b> using a long metal scoop to churn dondurma 🍉"},
+{"src":C1,"q":"‘재료’를 뜻하는 단어의 <u>철자가 바른</u> 것을 고르세요.<span class='kr'>(a thing used to make a food or dish · 음식이나 요리를 만드는 데 쓰이는 것)</span>","choices":["ingredient","ingredinent","ingrediant","ingredent"],"answer":"ingredient","exp":"정답은 <b>ingredient</b> ✅<br>· 단어 쓰기에서 <s>ingredinent</s>라고 써서 <b>n이 하나 더</b> 들어갔던 부분이에요.<br>· 소리 덩어리로 끊어서 외워요 👉 <b>in · gre · di · ent</b> (인-그리-디-언트) — 4덩어리!<br>· 마지막이 <b>-ent</b>로 끝난다는 것도 함께 기억해요.<br>· Find More Words 1번의 정답이기도 했어요 🥣"},
+{"src":C1,"q":"다음 뜻에 알맞은 단어를 고르세요.<span class='kr'>(to stir in a rough manner, usually to mix ingredients · 보통 재료를 섞으려고 거칠게 휘젓다)</span>","choices":["churn","chew","crash","crush"],"answer":"churn","exp":"정답은 <b>churn</b> ✅<br>· Find More Words 3번 (c로 시작하는 단어) 자리였어요. 비어 있었죠!<br>· <b>churn</b> = (버터·아이스크림을) 휘젓다, 저어서 섞다<br>· 본문에도 나와요 👉 a vendor using a long metal scoop <b>to churn</b> dondurma<br>&nbsp;&nbsp;<span style='color:#6B7B7E'>(긴 금속 국자로 돈두르마를 휘젓는 노점상)</span><br>· 헷갈리는 친구들: chew 씹다 / crash 충돌하다 / crush 으깨다 🥄"},
+{"src":C1,"q":"‘지역’을 뜻하는 단어의 <u>철자가 바른</u> 것을 고르세요.<span class='kr'>(an area of land in a country · 한 나라 안의 어떤 지역)</span>","choices":["region","regio","reigon","regien"],"answer":"region","exp":"정답은 <b>region</b> ✅<br>· 단어 쓰기에서 <s>regio</s>라고 써서 <b>마지막 n</b>이 빠졌던 부분이에요. 정말 아까웠어요!<br>· 외우는 법 👉 <b>re · gi · on</b> (리-지-<b>언</b>) — 끝에 <b>on</b>으로 마무리 ✅<br>· 본문에도 그대로 나와요 👉 from the Kahramanmaras <b>region</b><br>· Vocabulary Practice B 4번의 정답이기도 했어요 🗺️"},
+{"src":C1,"q":"빈칸에 알맞은 것을 고르세요.<br><br>Vendors ______ the ice cream in and out of their customers' grasp.<span class='kr'>(노점상들은 손님의 손아귀 안팎으로 아이스크림을 흔든다.)</span>","choices":["wave","shake","churn","melt"],"answer":"wave","exp":"정답은 <b>wave</b> ✅<br>· 단어 쓰기에서 ‘흔들다’ 자리에 <s>shake</s>라고 썼던 부분이에요. 아주 비슷하지만 쓰임이 달라요!<br>· <b>wave</b> = 손이나 물건을 <b>살랑살랑 흔들다</b> (인사할 때 손 흔드는 그 동작 👋)<br>· <b>shake</b> = 흔들어서 <b>섞거나 떨어뜨리다</b> (음료를 흔들 때)<br>· 본문 문장이 정답을 알려 줘요 👉 <b>waving</b> it <b>in and out of</b> their customers' grasp<br>&nbsp;&nbsp;→ 안팎으로 왔다 갔다 하는 동작이니까 <b>wave</b>가 딱 맞아요 ✅"},
+{"src":C1,"q":"빈칸에 알맞은 것을 고르세요.<br><br>However, dondurma is chewy, hard, and slow to ______!<span class='kr'>(하지만 돈두르마는 쫄깃하고 딱딱하며 천천히 녹는다!)</span>","choices":["melt","melts","melting","melted"],"answer":"melt","exp":"정답은 <b>melt</b> ✅<br>· <b>to</b> 뒤에는 언제나 <b>동사원형</b>이 와요! → slow <b>to melt</b> ✅<br>· 그래서 melts(-s 붙은 형태)·melting(-ing)·melted(과거형)은 모두 ✗ 입니다.<br>· <b>be slow to + 동사원형</b> = ‘∼하는 것이 느리다’ = 천천히 ∼하다<br>· 첫 문단의 두 문장을 짝으로 외워요 👉 Typical ice cream <b>melts quickly</b>. ↔ Dondurma is <b>slow to melt</b>. 🍦"},
+
+/* ───── 2영역 · C2 글의 목적·주제 찾기 (Q11~Q20) ───── */
+{"src":C2,"pass":PG,"q":"What is the purpose of the passage?<span class='kr'>(이 글의 목적은 무엇인가요?)</span>","choices":["to introduce a unique type of ice cream","to encourage people to visit Turkey","to encourage people to eat more ice cream","to explain why dondurma is better than regular ice cream"],"answer":"to introduce a unique type of ice cream","exp":"정답은 <b>to introduce a unique type of ice cream</b> ✅<br><span style='color:#6B7B7E'>(독특한 종류의 아이스크림을 소개하려고)</span><br>· 시험지에서 <s>to encourage people to visit Turkey</s>(터키 방문을 권하려고)를 골랐던 문제예요.<br>· <b>Turkey는 배경일 뿐</b>이에요. 글 전체가 처음부터 끝까지 말하는 건 <b>돈두르마라는 아이스크림</b>이죠!<br>· 첫 문장이 이미 정답을 알려 줘요 👉 people eat a <b>unique kind of ice cream</b> called dondurma<br>· 나머지 보기가 안 되는 이유도 확인해요.<br>&nbsp;&nbsp;· eat more ice cream → 마지막 한 줄 느낌일 뿐, 글 전체가 아니에요<br>&nbsp;&nbsp;· better than regular → 글은 ‘<b>다르다</b>’고 했지 ‘<b>더 좋다</b>’고 한 적이 없어요 ⚖️"},
+{"src":C2,"pass":PG,"q":"What is the passage mainly about?<span class='kr'>(이 글은 주로 무엇에 관한 글인가요?)</span>","choices":["traditional Turkish ice cream, dondurma","why people love ice cream","ice cream vendors in Turkey","how to make ice cream that doesn't melt easily"],"answer":"traditional Turkish ice cream, dondurma","exp":"정답은 <b>traditional Turkish ice cream, dondurma</b> ✅<br><span style='color:#6B7B7E'>(전통 터키 아이스크림인 돈두르마)</span><br>· <b>Main Idea(주제)</b>는 “이 글은 <b>무엇에 대한</b> 글인가?”를 묻는 문제예요.<br>· 글 전체에서 계속 반복되는 말을 찾으면 돼요 👉 <b>dondurma</b>가 문단마다 나오죠!<br>· 나머지는 <b>글의 일부</b>만 말해요.<br>&nbsp;&nbsp;· ice cream vendors → 3문단에만 나오는 이야기<br>&nbsp;&nbsp;· how to make → 만드는 <b>방법</b>을 알려 주는 글이 아니에요<br>&nbsp;&nbsp;· why people love ice cream → 글에 없는 내용<br>· 💡 주제는 <b>‘전부를 담는 그릇’</b> 같은 보기를 고르세요 🥣"},
+{"src":C2,"pass":PG,"q":"글의 마지막 문장에서 글쓴이가 하고 싶은 말로 가장 알맞은 것을 고르세요.<br><br>So why not give <i>dondurma</i> a try if you ever find yourself in Turkey?<span class='kr'>(그러니 언젠가 터키에 가게 된다면 돈두르마를 한번 먹어 보는 건 어떨까?)</span>","choices":["기회가 되면 돈두르마를 한번 먹어 보라는 것","터키로 꼭 여행을 가야 한다는 것","아이스크림을 매일 먹으면 좋다는 것","돈두르마가 다른 아이스크림보다 우수하다는 것"],"answer":"기회가 되면 돈두르마를 한번 먹어 보라는 것","exp":"정답은 <b>기회가 되면 돈두르마를 한번 먹어 보라는 것</b> ✅<br>· <b>Why not + 동사원형 ~?</b> 은 “∼하는 게 어때?”라는 <b>가벼운 권유</b> 표현이에요.<br>· <b>give ~ a try</b> = ∼를 한번 시도해 보다 (여기서는 ‘먹어 보다’)<br>· <b>if you ever find yourself in Turkey</b> = ‘혹시라도 터키에 가게 된다면’ — <b>조건</b>이에요. 여행을 가라는 말이 아니에요!<br>· 이 ‘조건’ 부분을 놓치면 ‘터키에 가라’로 잘못 읽게 돼요. 목적 문제에서 헷갈렸던 이유가 바로 여기예요 🎯"},
+{"src":C2,"pass":"<div class='ptitle'>📖 짧은 지문 (해석 포함)</div>Kimchi is a traditional Korean side dish. It is made with vegetables like cabbage and radish. Many families still make their own kimchi in late autumn. Today you can find kimchi in many countries around the world.<span class='kr'>김치는 전통적인 한국 반찬이다. 그것은 배추와 무 같은 채소로 만들어진다. 많은 가정에서는 여전히 늦가을에 직접 김치를 담근다. 오늘날 여러분은 전 세계 많은 나라에서 김치를 찾아볼 수 있다.</span>","q":"What is the purpose of the passage?<span class='kr'>(이 글의 목적은 무엇인가요?)</span>","choices":["to introduce a traditional Korean food","to encourage people to visit Korea","to explain how to grow cabbage","to compare Korean and Japanese food"],"answer":"to introduce a traditional Korean food","exp":"정답은 <b>to introduce a traditional Korean food</b> ✅<br><span style='color:#6B7B7E'>(전통적인 한국 음식을 소개하려고)</span><br>· 돈두르마 글과 <b>똑같은 구조</b>예요! 첫 문장에서 무엇을 소개하는지 밝히고, 뒤에서 설명을 이어가죠.<br>· Korea라는 나라 이름이 나왔다고 해서 ‘한국을 방문하라’는 글이 되는 건 아니에요. 이게 바로 <b>함정 1</b>이에요!<br>· 채소 기르는 법(how to grow)이나 일본 음식과의 비교(compare)는 글에 아예 없어요.<br>· 💡 <b>‘소개하는 글 vs 설득하는 글’</b> 먼저 정하기 — 이 글은 <b>소개</b>예요 🥬"},
+{"src":C2,"pass":"<div class='ptitle'>📖 짧은 지문 (해석 포함)</div>Walking for thirty minutes a day is good for your heart. It also helps you sleep better at night. You don't need special shoes or a gym. So why not start walking today?<span class='kr'>하루 30분 걷기는 심장에 좋다. 그것은 또한 밤에 잠을 더 잘 자도록 도와준다. 특별한 신발이나 헬스장도 필요 없다. 그러니 오늘부터 걷기를 시작해 보는 건 어떨까?</span>","q":"What is the purpose of the passage?<span class='kr'>(이 글의 목적은 무엇인가요?)</span>","choices":["to encourage people to walk every day","to introduce a new kind of shoes","to explain why the heart is important","to compare walking and running"],"answer":"to encourage people to walk every day","exp":"정답은 <b>to encourage people to walk every day</b> ✅<br><span style='color:#6B7B7E'>(사람들이 매일 걷도록 권하려고)</span><br>· 이번에는 <b>설득(encourage)</b>하는 글이에요! 앞의 김치 글과 비교해 보세요.<br>· 판단 근거는 마지막 문장이에요 👉 <b>So why not start walking today?</b> — 독자에게 <b>행동을 권하고</b> 있죠!<br>· 걷기의 <b>좋은 점</b>만 계속 늘어놓는 것도 설득하는 글의 특징이에요.<br>· 💡 마지막 문장에 <b>Why not ~? / Let's ~ / You should ~</b> 가 있으면 대부분 <b>encourage</b>예요 🚶"},
+{"src":C2,"pass":PG2,"q":"What is the paragraph mainly about?<span class='kr'>(이 문단은 주로 무엇에 관한 내용인가요?)</span>","choices":["salep, the special ingredient in dondurma","the price of Turkish ice cream","how orchids are grown in Turkey","the history of Turkish food"],"answer":"salep, the special ingredient in dondurma","exp":"정답은 <b>salep, the special ingredient in dondurma</b> ✅<br><span style='color:#6B7B7E'>(돈두르마의 특별한 재료인 살렙)</span><br>· 문단에서 <b>salep</b>이 세 번이나 나오죠? <b>반복되는 말이 곧 주제</b>예요!<br>· 문단의 흐름을 따라가 보면 👉 살렙이 뭔지 → 어디서 자라는지 → 무슨 역할을 하는지<br>· ‘난초 기르는 법(how orchids are grown)’은 그중 <b>한 줄</b>일 뿐이에요.<br>· 가격(price)이나 역사(history)는 글에 나오지도 않아요.<br>· 💡 주제 문제는 <b>반복어를 세어 보기</b> — 이 방법이 제일 빨라요 🌸"},
+{"src":C2,"pass":"<div class='ptitle'>📖 짧은 지문 (해석 포함)</div>Our school library will be closed next week for cleaning. Please return all borrowed books by this Friday. If you return a book late, you cannot borrow a new one for two weeks.<span class='kr'>우리 학교 도서관은 청소를 위해 다음 주에 문을 닫습니다. 빌린 책은 모두 이번 주 금요일까지 반납해 주세요. 책을 늦게 반납하면 2주 동안 새 책을 빌릴 수 없습니다.</span>","q":"What is the purpose of the passage?<span class='kr'>(이 글의 목적은 무엇인가요?)</span>","choices":["to give notice about the library","to introduce a new library book","to encourage students to read more","to explain how to clean a library"],"answer":"to give notice about the library","exp":"정답은 <b>to give notice about the library</b> ✅<br><span style='color:#6B7B7E'>(도서관에 대해 안내하려고)</span><br>· <b>안내문(notice)</b>은 ‘<b>언제까지 무엇을 하라</b>’는 내용이 들어 있어요.<br>&nbsp;&nbsp;→ closed next week(다음 주 휴관), return by Friday(금요일까지 반납) 👈 딱 안내문이죠!<br>· 책을 더 읽으라고 <b>권하는</b> 내용은 한 줄도 없으니 encourage는 ✗<br>· 청소하는 방법도 안 나오니 explain how to clean도 ✗<br>· 💡 <b>날짜·기한·규칙</b>이 나오면 대부분 <b>안내(notice)</b>하는 글이에요 📅"},
+{"src":C2,"pass":PG,"q":"이 글의 제목으로 가장 알맞은 것을 고르세요.","choices":["Not Your Typical Ice Cream","The Best Ice Cream in the World","How to Open an Ice Cream Shop","A Trip to Kahramanmaras"],"answer":"Not Your Typical Ice Cream","exp":"정답은 <b>Not Your Typical Ice Cream</b> ✅<br><span style='color:#6B7B7E'>(보통의 아이스크림이 아니에요)</span><br>· 제목 문제는 <b>주제를 짧게 줄인 말</b>을 고르는 문제예요.<br>· 이 글의 핵심은 ‘돈두르마는 <b>보통 아이스크림과 다르다</b>’는 것이니 딱 맞아요!<br>· The Best(최고)는 글에 없는 <b>과장</b>이에요. 글은 ‘다르다’고만 했어요.<br>· 가게 여는 법·여행기는 아예 다른 이야기예요.<br>· 💡 제목에 <b>the best, the worst, must</b> 같은 강한 말이 있으면 한 번 의심해 보세요 🧐"},
+{"src":C2,"pass":PG,"q":"글쓴이가 이 글을 쓴 방식으로 가장 알맞은 것을 고르세요.","choices":["돈두르마를 보통 아이스크림과 비교하며 소개하고 있다","돈두르마를 만드는 순서를 단계별로 설명하고 있다","돈두르마에 대한 여러 사람의 의견을 나열하고 있다","돈두르마의 문제점을 지적하고 해결책을 제시하고 있다"],"answer":"돈두르마를 보통 아이스크림과 비교하며 소개하고 있다","exp":"정답은 <b>돈두르마를 보통 아이스크림과 비교하며 소개하고 있다</b> ✅<br>· 글 곳곳에 <b>비교 표현</b>이 숨어 있어요. 찾아볼까요?<br>&nbsp;&nbsp;· <b>However</b>, dondurma is chewy… (하지만)<br>&nbsp;&nbsp;· just like <b>regular</b> ice cream (보통 아이스크림처럼)<br>&nbsp;&nbsp;· <b>similar to</b> regular ice cream (보통 아이스크림과 비슷하게)<br>&nbsp;&nbsp;· <b>like other</b> ice cream vendors (다른 노점상들처럼)<br>· 이 단원의 Skill Focus가 <b>Compare and Contrast</b>인 것도 그래서예요!<br>· 만드는 <b>순서</b>(First, Next…)나 <b>문제-해결</b> 구조는 이 글에 없어요 ⚖️"},
+{"src":C2,"pass":"<div class='ptitle'>📖 짧은 지문 (해석 포함)</div>Have you ever tried <i>bingsu</i>? It is a Korean dessert made of shaved ice. People put red beans, fruit, or ice cream on top. In summer, many Koreans enjoy a big bowl of <i>bingsu</i> with friends.<span class='kr'>빙수를 먹어 본 적 있나요? 그것은 얼음을 갈아 만든 한국 디저트입니다. 사람들은 그 위에 팥, 과일, 또는 아이스크림을 올립니다. 여름에 많은 한국인들은 친구들과 함께 큰 그릇에 담긴 빙수를 즐깁니다.</span>","q":"What is the passage mainly about?<span class='kr'>(이 글은 주로 무엇에 관한 글인가요?)</span>","choices":["a Korean dessert made of shaved ice","how to grow red beans in summer","why Koreans like cold weather","the best fruit for making ice cream"],"answer":"a Korean dessert made of shaved ice","exp":"정답은 <b>a Korean dessert made of shaved ice</b> ✅<br><span style='color:#6B7B7E'>(얼음을 갈아 만든 한국 디저트)</span><br>· 두 번째 문장이 <b>주제문</b>이에요 👉 It is a Korean dessert made of shaved ice.<br>· 나머지 문장들은 전부 빙수를 <b>더 설명해 주는</b> 문장이에요 (무엇을 올리는지, 언제 먹는지).<br>· 팥 기르는 법·추운 날씨는 글에 없는 내용이에요.<br>· 💡 소개하는 글은 보통 <b>1∼2번째 문장에 주제</b>가 있어요. 거기부터 확인! 🍧"},
+
+/* ───── 3영역 · C3 본문에서 근거 찾기 (Q21~Q30) ───── */
+{"src":C3,"pass":PG,"q":"다음 문장이 본문 내용과 맞으면 True, 틀리면 False를 고르세요.<br><br><i>Dondurma</i> is usually eaten with a knife and fork.<span class='kr'>(돈두르마는 보통 나이프와 포크로 먹는다.)</span>","choices":["False","True","본문에 없어서 알 수 없다","둘 다 가능하다"],"answer":"False","exp":"정답은 <b>False</b> ✅<br>· Read and Check 2번에서 아쉬웠던 문제예요. <b>두 글자</b>가 함정이었어요!<br>· 본문 문장 👉 But <b>maras dondurmasi</b> is so thick that <b>sometimes</b> it's eaten using a knife and fork!<br>&nbsp;&nbsp;<span style='color:#6B7B7E'>(하지만 <b>마라스 돈두르마시</b>는 너무 걸쭉해서 <b>가끔</b> 나이프와 포크로 먹는다.)</span><br>· ① <b>usually(보통) ↔ sometimes(가끔)</b> — 횟수가 달라요!<br>· ② <b>dondurma 전체 ↔ maras dondurmasi 한 종류</b> — 범위가 달라요!<br>· 본문은 오히려 이렇게 말해요 👉 Dondurma is <b>usually served in a cone</b>. 🍦"},
+{"src":C3,"pass":PG,"q":"다음 문장이 본문 내용과 맞으면 True, 틀리면 False를 고르세요.<br><br><i>Dondurma</i> vendors use their scoop to tease customers.<span class='kr'>(돈두르마 노점상들은 손님을 놀리는 데 국자를 사용한다.)</span>","choices":["True","False","본문에 없어서 알 수 없다","둘 다 가능하다"],"answer":"True","exp":"정답은 <b>True</b> ✅<br>· 본문 문장 👉 They love to tease their customers by sticking the dondurma <b>at the end of their long scoop</b> and waving it…<br>&nbsp;&nbsp;<span style='color:#6B7B7E'>(그들은 긴 <b>국자</b> 끝에 돈두르마를 붙여 흔들면서 손님을 놀리기를 좋아한다.)</span><br>· <b>scoop(국자)</b>로 <b>tease(놀린다)</b>는 내용이 그대로 들어 있으니 True예요.<br>· 이렇게 <b>본문 낱말이 문제에 그대로 나오면</b> 대개 True랍니다 ✅"},
+{"src":C3,"pass":PG,"q":"Which is <u>NOT</u> true about salep?<span class='kr'>(살렙에 대해 사실이 <u>아닌</u> 것은?)</span>","choices":["It means “frozen” or “freezing.”","It is used to make dondurma.","It comes from an orchid plant.","It makes ice cream hard and thick."],"answer":"It means “frozen” or “freezing.”","exp":"정답(사실이 아닌 것)은 <b>It means “frozen” or “freezing.”</b> ✅<br><span style='color:#6B7B7E'>(그것은 ‘언’ 또는 ‘얼고 있는’을 뜻한다.)</span><br>· 본문에서 그 뜻을 가진 건 <b>살렙이 아니라 dondurma</b>예요!<br>&nbsp;&nbsp;👉 <b>Dondurma</b>, meaning “frozen” or “freezing,” is traditional Turkish ice cream.<br>· 이게 바로 <b>‘주인공 바꿔치기’ 함정</b>이에요. 누구에 대한 설명인지 꼭 확인해요!<br>· 나머지는 모두 본문에 있어요.<br>&nbsp;&nbsp;· a special ingredient: salep ✅ &nbsp;· the root of a wild orchid ✅ &nbsp;· makes Turkish ice cream hard and thick ✅"},
+{"src":C3,"pass":PG,"q":"What is <u>NOT</u> mentioned about <i>dondurma</i>?<span class='kr'>(돈두르마에 대해 언급되지 <u>않은</u> 것은?)</span>","choices":["who invented it","what makes it special","what its name means","the main ingredients used to make it"],"answer":"who invented it","exp":"정답(언급되지 않은 것)은 <b>who invented it</b> ✅<br><span style='color:#6B7B7E'>(누가 그것을 발명했는지)</span><br>· 본문 어디에도 <b>‘누가 만들었다’</b>는 말은 없어요. 발명가 이름도, 시기도 안 나오죠!<br>· 나머지는 모두 본문에서 찾을 수 있어요. 줄을 짚어 볼까요?<br>&nbsp;&nbsp;· 특별한 점 → a special ingredient: salep ✅<br>&nbsp;&nbsp;· 이름의 뜻 → meaning “frozen” or “freezing” ✅<br>&nbsp;&nbsp;· 주재료 → made using milk and sugar ✅<br>· 💡 NOT 문제는 <b>보기 옆에 본문 줄을 적어 보세요</b>. 못 적는 보기가 정답! ✏️"},
+{"src":C3,"pass":PG,"q":"빈칸에 알맞은 것을 고르세요.<br><br>They like to tease customers by ______ the ice cream around with their long scoops.<span class='kr'>(그들은 긴 국자로 아이스크림을 이리저리 흔들면서 손님을 놀리기를 좋아한다.)</span>","choices":["waving","sticking","melting","serving"],"answer":"waving","exp":"정답은 <b>waving</b> ✅<br>· Fill in the blanks 3번에서 <s>sticking</s>이라고 썼던 자리예요. 본문에 두 동작이 <b>나란히</b> 나와서 헷갈렸던 거예요!<br>· 본문 👉 by <b>sticking</b> the dondurma at the end of their long scoop <b>and waving</b> it in and out of their customers' grasp<br>&nbsp;&nbsp;<span style='color:#6B7B7E'>(국자 끝에 돈두르마를 <b>붙이고</b>, 손님의 손아귀 안팎으로 <b>흔들면서</b>)</span><br>· 문제 문장에 <b>around(이리저리)</b>가 있죠? 그건 <b>흔드는 동작(waving)</b>과 어울려요 ✅<br>· stick = 붙이다 (국자 끝에 <b>붙이는</b> 동작) — 문제 문장과는 안 맞아요 🥄"},
+{"src":C3,"pass":PG,"q":"빈칸에 알맞은 것을 고르세요.<br><br>Why is <i>maras dondurmasi</i> sometimes eaten with a knife and fork?<br>→ It contains ______ salep than other kinds, so it is very thick.<span class='kr'>(그것은 다른 종류보다 더 많은 살렙이 들어 있어서 아주 걸쭉하다.)</span>","choices":["more","hard","much","many"],"answer":"more","exp":"정답은 <b>more</b> ✅<br>· Fill in the blanks 2번에서 <s>hard</s>라고 썼던 자리예요. 선생님이 <b>more</b>라고 고쳐 주셨죠!<br>· 열쇠는 뒤에 있는 <b>than(∼보다)</b> 이에요. than이 보이면 그 앞은 <b>비교하는 말</b> 자리예요!<br>· 살렙의 <b>양</b>이 더 많다는 뜻이니까 <b>more</b> ✅ ( <s>much salep than</s> ✗, <s>many salep than</s> ✗ )<br>· 본문에도 똑같이 나와요 👉 has <b>more</b> salep <b>than</b> others<br>· 💡 <b>than이 보이면 more!</b> 반사신경으로 만들어요 ⚡"},
+{"src":C3,"pass":PG,"q":"빈칸에 알맞은 것을 고르세요.<br><br>What ingredients are used for making regular ice cream and <i>dondurma</i>?<br>→ Both use milk and sugar, but only <i>dondurma</i> uses ______.<span class='kr'>(둘 다 우유와 설탕을 쓰지만, 돈두르마만 살렙을 쓴다.)</span>","choices":["salep","cream","a cone","an orchid"],"answer":"salep","exp":"정답은 <b>salep</b> ✅<br>· 본문 👉 It is made using <b>milk and sugar</b>, just like regular ice cream. But it also has a <b>special ingredient: salep</b>.<br>· <b>only(∼만)</b> 라는 말이 힌트예요. 돈두르마에만 있는 것을 찾으라는 뜻이죠!<br>· an orchid(난초)는 살렙이 <b>나오는 식물</b>이지, 아이스크림에 넣는 재료 이름이 아니에요. 살짝 다르니 조심! 🌸<br>· 이 문제는 잘 맞혔던 부분이에요. 같은 방식으로 옆 빈칸도 확인하면 완벽해요 👍"},
+{"src":C3,"pass":PG2,"q":"What does the underlined <u>It</u> refer to?<br><br>Salep is the root of a wild orchid that grows naturally in Turkey. <u>It</u> makes Turkish ice cream hard and thick.<span class='kr'>(밑줄 친 It이 가리키는 것은 무엇인가요?)</span>","choices":["salep","milk","sugar","an orchid"],"answer":"salep","exp":"정답은 <b>salep</b> ✅<br>· 대명사 <b>It</b>은 보통 <b>바로 앞 문장의 주어</b>를 가리켜요. 앞 문장의 주어가 <b>Salep</b>이죠!<br>· 넣어서 읽어 보면 확인돼요 👉 <b>Salep</b> makes Turkish ice cream hard and thick. → 자연스러워요 ✅<br>· an orchid를 넣으면? “난초가 아이스크림을 딱딱하게 만든다” → 아이스크림에 들어간 건 난초 전체가 아니라 <b>뿌리(salep)</b>라서 어색해요.<br>· 💡 밑줄 친 대명사 문제는 <b>후보를 하나씩 넣어 읽어 보기</b> — 이게 제일 확실해요 🔁"},
+{"src":C3,"pass":PG2,"q":"What information is <u>NOT</u> found in the paragraph?<span class='kr'>(이 문단에서 찾을 수 <u>없는</u> 정보는?)</span>","choices":["the size and color of salep","where salep comes from","the meaning of <i>dondurma</i>","the special ingredient used in <i>dondurma</i>"],"answer":"the size and color of salep","exp":"정답(찾을 수 없는 것)은 <b>the size and color of salep</b> ✅<br><span style='color:#6B7B7E'>(살렙의 크기와 색깔)</span><br>· 문단에 살렙의 <b>크기·색깔</b>은 한 글자도 안 나와요!<br>· 나머지는 모두 있어요. 줄을 짚어 볼까요?<br>&nbsp;&nbsp;· 어디서 오는지 → the root of a wild orchid that grows naturally in Turkey ✅<br>&nbsp;&nbsp;· 돈두르마의 뜻 → meaning “frozen” or “freezing” ✅<br>&nbsp;&nbsp;· 특별한 재료 → a special ingredient: salep ✅<br>· 💡 NOT 문제는 <b>있는 것 3개를 지우는</b> 방식이 제일 안전해요 🗑️"},
+{"src":C3,"pass":PG,"q":"본문 내용과 <u>일치하는</u> 것을 고르세요.","choices":["돈두르마는 보통 콘에 담아 제공된다","돈두르마는 보통 아이스크림보다 빨리 녹는다","돈두르마에는 우유와 설탕이 들어가지 않는다","마라스 돈두르마시는 살렙이 가장 적게 들어간다"],"answer":"돈두르마는 보통 콘에 담아 제공된다","exp":"정답은 <b>돈두르마는 보통 콘에 담아 제공된다</b> ✅<br>· 본문 👉 <b>Dondurma is usually served in a cone</b>, similar to regular ice cream.<br>· 나머지가 왜 틀렸는지 한 줄씩 확인해요. 이게 진짜 실력이 되는 연습이에요!<br>&nbsp;&nbsp;· 빨리 녹는다 ✗ → dondurma is <b>slow to melt</b> (천천히 녹아요)<br>&nbsp;&nbsp;· 우유·설탕이 안 들어간다 ✗ → made using <b>milk and sugar</b> (들어가요)<br>&nbsp;&nbsp;· 살렙이 가장 적다 ✗ → has <b>more</b> salep than others (오히려 더 많아요)<br>· 💡 <b>반대로 바꾼 보기</b>가 가장 흔한 함정이에요 🔄"},
+
+/* ───── 4영역 · C4 공통점·차이점 비교하기 (Q31~Q40) ───── */
+{"src":C4,"q":"빈칸에 알맞은 것을 고르세요.<br><br>When you <b>contrast</b> two things, you check how they are ______.<span class='kr'>(두 가지를 대조할 때는 그것들이 어떻게 ______ 확인한다.)</span>","choices":["different","similar","same","equal"],"answer":"different","exp":"정답은 <b>different</b> ✅<br>· Skill Focus Step 1의 1번에서 <s>similar</s>에 체크했던 자리예요. 딱 이것만 바꾸면 돼요!<br>· <b>contrast(대조하다)</b> = <b>다른 점</b>을 찾는 것 → <b>different</b> ✅<br>· 소리로 외워요 👉 con<b>tra</b>st = ‘트<b>라</b>’ → 트<b>다</b>, <b>다</b>르다 🎵<br>· 이 글에서 대조되는 부분: Typical ice cream <b>melts quickly</b> ↔ Dondurma is <b>slow to melt</b>"},
+{"src":C4,"q":"빈칸에 알맞은 것을 고르세요.<br><br>When you <b>compare</b> two things, you check how they are ______.<span class='kr'>(두 가지를 비교할 때는 그것들이 어떻게 ______ 확인한다.)</span>","choices":["similar","different","opposite","strange"],"answer":"similar","exp":"정답은 <b>similar</b> ✅<br>· Skill Focus Step 1의 2번에서 <s>different</s>에 체크했던 자리예요.<br>· <b>compare(비교하다)</b> = <b>같은 점(공통점)</b>을 찾는 것 → <b>similar</b> ✅<br>· 소리로 외워요 👉 <b>com</b>pare = ‘<b>콤</b>’ → <b>공</b>통점 🎵<br>· 이 글의 공통점: 둘 다 <b>milk and sugar</b>로 만들고, 둘 다 <b>a cone</b>에 담아 준다 🍦"},
+{"src":C4,"pass":PG,"q":"다음 설명은 무엇에 해당하나요?<br><br>It is soft and melts quickly.<span class='kr'>(그것은 부드럽고 빨리 녹는다.)</span>","choices":["Regular ice cream (보통 아이스크림)","Dondurma (돈두르마)","둘 다 해당된다","둘 다 아니다"],"answer":"Regular ice cream (보통 아이스크림)","exp":"정답은 <b>Regular ice cream</b> ✅<br>· 본문 첫 문단 👉 <b>Typical ice cream is soft and melts quickly.</b><br>&nbsp;&nbsp;<span style='color:#6B7B7E'>(보통 아이스크림은 부드럽고 빨리 녹는다.)</span><br>· 돈두르마는 정반대예요 👉 chewy, hard, and <b>slow to melt</b> (쫄깃하고 딱딱하고 천천히 녹아요)<br>· 여기서 <b>typical = regular</b> 예요. 둘 다 ‘보통의’라는 뜻이라 서로 바꿔 쓸 수 있어요!<br>· 💡 <b>soft ↔ hard</b>, <b>quickly ↔ slowly</b> — 반대말 짝으로 외우면 절대 안 헷갈려요 ⚖️"},
+{"src":C4,"pass":PG,"q":"다음 설명은 무엇에 해당하나요?<br><br>It is usually served in a cone.<span class='kr'>(그것은 보통 콘에 담아 제공된다.)</span>","choices":["둘 다 해당된다","Regular ice cream만 해당된다","Dondurma만 해당된다","둘 다 아니다"],"answer":"둘 다 해당된다","exp":"정답은 <b>둘 다 해당된다</b> ✅<br>· 본문 👉 Dondurma is usually served in a cone, <b>similar to regular ice cream</b>.<br>&nbsp;&nbsp;<span style='color:#6B7B7E'>(돈두르마는 보통 아이스크림과 <b>비슷하게</b> 콘에 담아 제공된다.)</span><br>· <b>similar to(∼과 비슷하게)</b> 라는 말이 ‘둘 다’라는 신호예요! 🔔<br>· 이런 신호 표현을 알아두면 R/D 문제가 아주 쉬워져요.<br>&nbsp;&nbsp;<b>둘 다 신호</b>: similar to, just like, both, also<br>&nbsp;&nbsp;<b>다름 신호</b>: however, but, unlike, on the other hand"},
+{"src":C4,"pass":PG,"q":"다음 설명은 무엇에 해당하나요?<br><br>It is made using milk and sugar.<span class='kr'>(그것은 우유와 설탕을 사용해 만들어진다.)</span>","choices":["둘 다 해당된다","Regular ice cream만 해당된다","Dondurma만 해당된다","둘 다 아니다"],"answer":"둘 다 해당된다","exp":"정답은 <b>둘 다 해당된다</b> ✅<br>· 본문 👉 It is made using milk and sugar, <b>just like regular ice cream</b>.<br>&nbsp;&nbsp;<span style='color:#6B7B7E'>(그것은 <b>보통 아이스크림처럼</b> 우유와 설탕을 사용해 만들어진다.)</span><br>· <b>just like(∼처럼)</b> 도 ‘둘 다’ 신호예요! 🔔<br>· Organizer의 Both 칸에 들어가는 내용이기도 해요 👉 They are made <b>using milk and sugar</b>.<br>· 💡 우유·설탕은 <b>공통 재료</b>, 살렙은 <b>돈두르마만의 재료</b> — 이 구분이 핵심이에요 🥛"},
+{"src":C4,"pass":PG,"q":"다음 설명은 무엇에 해당하나요?<br><br>But it also has a special ingredient: salep.<span class='kr'>(하지만 그것에는 특별한 재료인 살렙도 들어 있다.)</span>","choices":["Dondurma (돈두르마)","Regular ice cream (보통 아이스크림)","둘 다 해당된다","둘 다 아니다"],"answer":"Dondurma (돈두르마)","exp":"정답은 <b>Dondurma</b> ✅<br>· 문장 맨 앞의 <b>But(하지만)</b> 이 힌트예요! 앞 내용과 <b>달라지는</b> 부분이라는 신호죠 🔔<br>· 본문 흐름 👉 (공통) milk and sugar → <b>But</b> it <b>also</b> has a special ingredient: <b>salep</b> (차이)<br>· Organizer에서도 보통 아이스크림 칸에 <b>It doesn't contain salep.</b> 이라고 적혀 있어요.<br>· 💡 <b>But / However</b> 가 보이면 그 뒤는 <b>차이점</b>이에요 ⚖️"},
+{"src":C4,"pass":PG,"q":"Organizer의 <b>Regular Ice Cream</b> 칸을 완성할 때 빈칸에 알맞은 것을 고르세요.<br><br>· It is soft.　· It ______.","choices":["melts quickly","melts slowly","is hard and chewy","contains salep"],"answer":"melts quickly","exp":"정답은 <b>melts quickly</b> ✅<br>· Organizer에서 <s>melts fluidly</s> 라고 썼던 자리예요. 아이디어는 맞았는데 <b>본문에 있는 말</b>을 그대로 가져오면 돼요!<br>· 본문 👉 Typical ice cream is soft and <b>melts quickly</b>.<br>· Organizer 문제는 <b>아래 Word Box에 있는 표현을 그대로</b> 옮겨 쓰는 게 규칙이에요 📋<br>· 나머지 셋은 모두 <b>Dondurma 칸</b>에 들어가는 내용이에요 🍨"},
+{"src":C4,"pass":PG,"q":"Organizer의 <b>Dondurma</b> 칸을 완성할 때 빈칸에 알맞은 것을 고르세요.<br><br>· It ______.　· It is hard and chewy.","choices":["melts slowly","melts quickly","is soft","is served in a bowl"],"answer":"melts slowly","exp":"정답은 <b>melts slowly</b> ✅<br>· 본문 👉 However, dondurma is chewy, hard, and <b>slow to melt</b>!<br>&nbsp;&nbsp;<span style='color:#6B7B7E'>(하지만 돈두르마는 쫄깃하고 딱딱하며 천천히 녹는다!)</span><br>· <b>slow to melt = melts slowly</b> — 같은 뜻을 두 가지 방식으로 표현한 거예요!<br>· 이렇게 <b>표현을 바꿔 쓰는 것(paraphrasing)</b>이 독해에서 아주 중요해요.<br>· melts quickly와 짝으로 외워요 👉 보통 = <b>quickly</b>, 돈두르마 = <b>slowly</b> ⏳"},
+{"src":C4,"pass":PG,"q":"Organizer의 <b>Dondurma</b> 칸을 완성할 때 빈칸에 알맞은 것을 고르세요.<br><br>· It melts slowly.　· It is ______.","choices":["hard and chewy","soft and light","sweet and cold","small and round"],"answer":"hard and chewy","exp":"정답은 <b>hard and chewy</b> ✅<br>· 본문 👉 dondurma is <b>chewy, hard</b>, and slow to melt!<br>· Word Box에도 <b>hard and chewy</b> 라고 통째로 들어 있었어요. 한 덩어리로 외워요!<br>· <b>and 뒤의 낱말까지</b> 꼭 쓰는 게 중요해요 — hard만 쓰면 절반만 쓴 거예요 ✏️<br>· 뜻도 확인해요 👉 hard 딱딱한 / chewy 쫄깃쫄깃한 🍬"},
+{"src":C4,"pass":PG,"q":"Organizer의 <b>Both</b> 칸을 완성할 때 빈칸에 알맞은 것을 고르세요.<br><br>· They are loved by many people.　· They are often ______.","choices":["served in a cone","made with salep","eaten with a knife and fork","sold only in Turkey"],"answer":"served in a cone","exp":"정답은 <b>served in a cone</b> ✅<br>· 본문 👉 Dondurma is usually <b>served in a cone</b>, similar to regular ice cream.<br>· <b>similar to(∼과 비슷하게)</b> 가 있으니 이건 <b>둘 다(Both)</b> 칸에 들어가요 ✅<br>· 나머지가 안 되는 이유도 확인해요.<br>&nbsp;&nbsp;· made with salep → 돈두르마<b>만</b> 해당 ✗<br>&nbsp;&nbsp;· eaten with a knife and fork → <b>마라스 돈두르마시</b>만, 그것도 <b>가끔</b> ✗<br>&nbsp;&nbsp;· sold only in Turkey → 본문에 없는 내용 ✗ 🍦"},
+
+/* ───── 5영역 · C5 본문 문장 영작하기 (Q41~Q50) ───── */
+{"src":C5,"q":"빈칸에 알맞은 것을 고르세요.<br><br>It is made using milk and sugar, just like ______ ice cream.<span class='kr'>(그것은 보통 아이스크림처럼 우유와 설탕을 사용해 만들어진다.)</span>","choices":["regular","frozen","stacked","memorable"],"answer":"regular","exp":"정답은 <b>regular</b> ✅<br>· 문장 쓰기 2번의 빈칸이에요. 잘 채웠던 부분이니 이번엔 <b>왜</b> 그런지까지 확인해요!<br>· <b>regular</b> = 보통의, 일반적인 (= typical과 같은 뜻)<br>· <b>just like ______ ice cream</b> = ‘______ 아이스크림처럼’ → 돈두르마와 <b>비교되는 대상</b>이 들어갈 자리예요.<br>· 그래서 ‘보통(regular) 아이스크림’이 딱 맞아요 ✅<br>· 💡 <b>just like / similar to</b> 뒤에는 <b>비교 대상</b>이 온다는 것, 기억해요! 🥛"},
+{"src":C5,"q":"빈칸에 알맞은 것을 고르세요.<br><br>It makes Turkish ice cream ______.<span class='kr'>(그것은 터키 아이스크림을 딱딱하고 걸쭉하게 만든다.)</span>","choices":["hard and thick","hard and quick","soft and thin","cold and sweet"],"answer":"hard and thick","exp":"정답은 <b>hard and thick</b> ✅<br>· 문장 쓰기 3번에서 <b>and 뒤</b>를 비워 두었던 자리예요. 한 덩어리로 외워 두면 안 놓쳐요!<br>· 본문 👉 It makes Turkish ice cream <b>hard and thick</b>.<br>· 뜻도 확인해요 👉 <b>hard</b> 딱딱한 / <b>thick</b> 걸쭉한, 두꺼운<br>· 이 문장은 <b>make + 목적어 + 형용사</b> 구조예요 (6영역에서 자세히 배울 패턴!) 👉 makes [Turkish ice cream] [hard and thick]<br>· 💡 <b>and가 보이면 뒤에 짝이 있다</b> — 끝까지 쓰기! ✍️"},
+{"src":C5,"q":"빈칸에 알맞은 것을 고르세요.<br><br><i>Dondurma</i> is usually served in a ______, similar to regular ice cream.<span class='kr'>(돈두르마는 보통 아이스크림과 비슷하게 콘에 담아 제공된다.)</span>","choices":["cone","bowl","cup","bottle"],"answer":"cone","exp":"정답은 <b>cone</b> ✅<br>· <b>cone</b> = (아이스크림) 콘. 뾰족한 과자 그릇이에요 🍦<br>· 본문 👉 Dondurma is usually <b>served in a cone</b>, similar to regular ice cream.<br>· <b>be served in ~</b> = ∼에 담겨 제공되다 — 통째로 외워 두면 좋은 표현이에요!<br>· 참고로 마라스 돈두르마시는 너무 걸쭉해서 <b>나이프와 포크</b>로 먹기도 하지만, 그건 <b>가끔</b>이에요 🍴"},
+{"src":C5,"q":"빈칸에 알맞은 것을 고르세요.<br><br>But <i>maras dondurmasi</i> is so thick that sometimes it's eaten using a knife ______ fork!<span class='kr'>(하지만 마라스 돈두르마시는 너무 걸쭉해서 가끔 나이프와 포크로 먹는다!)</span>","choices":["and","or","with","to"],"answer":"and","exp":"정답은 <b>and</b> ✅<br>· 문장 쓰기 5번에서 채웠던 빈칸이에요. 아주 작지만 놓치기 쉬운 자리죠!<br>· <b>a knife and fork</b> = 나이프와 포크 (한 세트로 붙어 다니는 표현이에요 🍴)<br>· or를 쓰면 ‘나이프 <b>또는</b> 포크’가 되어 뜻이 달라져요.<br>· 이런 <b>짝 표현</b>을 통째로 외워 두면 편해요.<br>&nbsp;&nbsp;a knife <b>and</b> fork / milk <b>and</b> sugar / hard <b>and</b> thick / in <b>and</b> out"},
+{"src":C5,"q":"빈칸에 알맞은 것을 고르세요.<br><br>This entertaining performance makes for an even more memorable ice ______.<span class='kr'>(이 재미있는 공연은 훨씬 더 기억에 남는 아이스크림 경험을 만들어 준다.)</span>","choices":["cream experience","cream","experience","cream store"],"answer":"cream experience","exp":"정답은 <b>cream experience</b> ✅<br>· 문장 쓰기 6번에서 <b>ice cream</b>까지만 쓰고 <s>experience</s>를 빠뜨렸던 자리예요.<br>· <b>ice cream experience</b> = 아이스크림 경험 — <b>세 낱말이 한 덩어리</b>예요!<br>· 우리말 해석 ‘아이스크림 <b>경험</b>’에서 ‘경험’까지 옮겨야 문장이 완성돼요 ✅<br>· 앞의 <b>an even more memorable</b>(훨씬 더 기억에 남는)도 함께 익혀요. even은 ‘훨씬’이라는 뜻으로 비교급을 강조해요 💫"},
+{"src":C5,"q":"빈칸에 알맞은 것을 고르세요.<br><br>In ______, people eat a unique kind of ice cream called <i>dondurma</i>.<span class='kr'>(터키에서 사람들은 돈두르마라는 독특한 종류의 아이스크림을 먹는다.)</span>","choices":["Turkey","Korea","Japan","Spain"],"answer":"Turkey","exp":"정답은 <b>Turkey</b> ✅<br>· 이 글의 첫 문장이자, 글 전체의 <b>무대</b>를 알려 주는 문장이에요.<br>· <b>a unique kind of ~</b> = 독특한 종류의 ∼<br>· <b>called ~</b> = ∼라고 불리는 (앞의 명사를 꾸며 줘요)<br>&nbsp;&nbsp;→ a unique kind of ice cream <b>called dondurma</b> = 돈두르마<b>라고 불리는</b> 독특한 아이스크림<br>· 나라 이름은 <b>첫 글자를 대문자</b>로 쓴다는 것도 잊지 말아요! 🇹🇷"},
+{"src":C5,"q":"빈칸에 알맞은 것을 고르세요.<br><br><i>Dondurma</i> is usually served in a cone, ______ regular ice cream.<span class='kr'>(돈두르마는 보통 아이스크림과 비슷하게 콘에 담아 제공된다.)</span>","choices":["similar to","similar","different","same"],"answer":"similar to","exp":"정답은 <b>similar to</b> ✅<br>· <b>similar</b> 뒤에는 반드시 <b>to</b>가 따라와요! 한 덩어리로 외우는 표현이에요.<br>&nbsp;&nbsp;→ A is <b>similar to</b> B = A는 B와 비슷하다<br>· 단어 시험지에도 <b>21 similar to = ∼와 비슷한</b> 이라고 to까지 함께 적혀 있었죠!<br>· different도 뒤에 <b>from</b>이 필요해요 👉 different <b>from</b><br>· 💡 <b>similar to / different from</b> — 짝꿍 전치사까지 세트로 외워요 🔗"},
+{"src":C5,"q":"낱말을 바르게 배열한 것을 고르세요.<br><br>[ if you ever / So why not / find yourself in Turkey / give <i>dondurma</i> a try ]<span class='kr'>(그러니 언젠가 터키에 가게 된다면 돈두르마를 한번 먹어 보는 건 어떨까?)</span>","choices":["So why not give <i>dondurma</i> a try if you ever find yourself in Turkey?","So why not if you ever give <i>dondurma</i> a try find yourself in Turkey?","If you ever so why not give <i>dondurma</i> a try find yourself in Turkey?","So why not find yourself in Turkey if you ever give <i>dondurma</i> a try?"],"answer":"So why not give <i>dondurma</i> a try if you ever find yourself in Turkey?","exp":"정답은 <b>So why not give dondurma a try if you ever find yourself in Turkey?</b> ✅<br>· Sentence Practice 1번 문제예요. 잘 배열했던 문장이니 <b>순서 원리</b>만 확실히 굳혀요!<br>· 배열 순서 👉 <b>① 권유 → ② 무엇을 → ③ 언제(조건)</b><br>&nbsp;&nbsp;<b>So why not</b> (권유) + <b>give dondurma a try</b> (무엇을) + <b>if you ever find yourself in Turkey</b> (조건)<br>· <b>if(∼라면)</b> 로 시작하는 덩어리는 <b>맨 뒤</b>나 <b>맨 앞</b>에 통째로 놓아요. 중간에 끼워 넣으면 안 돼요!<br>· <b>give ~ a try</b>(한번 해 보다)도 한 덩어리랍니다 🎯"},
+{"src":C5,"q":"낱말을 바르게 배열한 것을 고르세요.<br><br>[ in a cone, / similar to / is usually served / <i>Dondurma</i> / regular ice cream ]<span class='kr'>(돈두르마는 보통 아이스크림과 비슷하게 콘에 담아 제공된다.)</span>","choices":["<i>Dondurma</i> is usually served in a cone, similar to regular ice cream.","<i>Dondurma</i> similar to regular ice cream is usually served in a cone.","Is usually served <i>dondurma</i> in a cone, similar to regular ice cream.","In a cone <i>dondurma</i> is usually served, similar to regular ice cream."],"answer":"<i>Dondurma</i> is usually served in a cone, similar to regular ice cream.","exp":"정답은 <b>Dondurma is usually served in a cone, similar to regular ice cream.</b> ✅<br>· 배열 문제는 언제나 <b>주어 → 동사 → 나머지</b> 순서로 자리를 잡아요.<br>&nbsp;&nbsp;① 주어 = <b>Dondurma</b> (누가?)<br>&nbsp;&nbsp;② 동사 = <b>is usually served</b> (어떻게 되나?)<br>&nbsp;&nbsp;③ 어디에 = <b>in a cone,</b><br>&nbsp;&nbsp;④ 무엇과 비슷하게 = <b>similar to regular ice cream</b><br>· <b>usually</b> 같은 빈도부사는 <b>be동사 뒤</b>에 온다는 것도 확인해요 👉 is <b>usually</b> served ✅ 📝"},
+{"src":C5,"q":"낱말을 바르게 배열한 것을 고르세요.<br><br>[ makes for / an even more / This entertaining performance / ice cream experience / memorable ]<span class='kr'>(이 재미있는 공연은 훨씬 더 기억에 남는 아이스크림 경험을 만들어 준다.)</span>","choices":["This entertaining performance makes for an even more memorable ice cream experience.","This entertaining performance an even more makes for memorable ice cream experience.","Makes for this entertaining performance an even more memorable ice cream experience.","An even more memorable ice cream experience makes for this entertaining performance."],"answer":"This entertaining performance makes for an even more memorable ice cream experience.","exp":"정답은 <b>This entertaining performance makes for an even more memorable ice cream experience.</b> ✅<br>· Sentence Practice 4번 문제예요. 잘 배열했던 문장이죠! 구조를 다시 확인해요.<br>&nbsp;&nbsp;① 주어 = <b>This entertaining performance</b> (이 재미있는 공연은)<br>&nbsp;&nbsp;② 동사 = <b>makes for</b> (∼을 만들어 준다)<br>&nbsp;&nbsp;③ 목적어 = <b>an even more memorable ice cream experience</b><br>· 목적어 안의 순서도 규칙이 있어요 👉 <b>an + even more + memorable + ice cream experience</b><br>&nbsp;&nbsp;(관사 → 강조 → 형용사 → 명사 덩어리) ✅<br>· 마지막 <b>experience</b>까지 꼭 쓰기! 이게 이번 단원 최고의 체크포인트예요 ⭐"},
+
+/* ───── 6영역 · C6 패턴 문장 (Q51~Q60) ───── */
+{"src":C6,"q":"우리말을 영어로 바르게 옮긴 것을 고르세요.<br><br><b>이 영화는 나를 무섭게 만든다.</b>","choices":["This movie makes me scared.","This movie makes me scary.","This movie makes I scared.","This movie makes me scarely."],"answer":"This movie makes me scared.","exp":"정답은 <b>This movie makes me scared.</b> ✅<br>· 패턴 쓰기 1번에서 <s>makes me scary</s>라고 썼던 자리예요. 딱 <b>한 글자</b> 차이였어요!<br>· <b>-ed = 사람이 느끼는 쪽</b>, <b>-ing = 느낌을 주는 쪽</b> 이라고 기억해요.<br>&nbsp;&nbsp;→ 무서움을 <b>느끼는</b> 건 나(me)니까 <b>scared</b> ✅<br>&nbsp;&nbsp;→ scary(무서운)는 <b>영화</b>를 설명할 때 써요 👉 The movie is <b>scary</b>. ✅<br>· makes 뒤에는 목적격 <b>me</b>가 와요 ( <s>makes I</s> ✗ ) 🎬"},
+{"src":C6,"q":"우리말을 영어로 바르게 옮긴 것을 고르세요.<br><br><b>추운 날씨는 나를 피곤하게 만든다.</b>","choices":["The cold weather makes me tired.","The cold weather makes me tiring.","The cold weather makes me tire.","The cold weather makes I tired."],"answer":"The cold weather makes me tired.","exp":"정답은 <b>The cold weather makes me tired.</b> ✅<br>· 패턴 쓰기 2번이에요. 이건 정확하게 썼던 문장이에요! 잘했어요 👏<br>· 구조를 다시 확인해요 👉 <b>make + 목적어 + 형용사</b><br>&nbsp;&nbsp;makes [ me ] [ tired ] = 나를 피곤하게 만든다<br>· 피곤함을 <b>느끼는</b> 건 나니까 <b>-ed</b> 붙은 <b>tired</b> ✅<br>· tiring(피곤하게 만드는)은 <b>일·날씨</b>를 설명할 때 써요 👉 The work is <b>tiring</b>. 💤"},
+{"src":C6,"q":"우리말을 영어로 바르게 옮긴 것을 고르세요.<br><br><b>그 수프는 너무 뜨거워서 나는 먹을 수 없다.</b>","choices":["The soup is so hot that I can't eat it.","The soup is so hot that I can't eat.","The soup is too hot that I can't eat it.","The soup is so hot so I can't eat it."],"answer":"The soup is so hot that I can't eat it.","exp":"정답은 <b>The soup is so hot that I can't eat it.</b> ✅<br>· <b>so + 형용사 + that + 주어 + 동사</b> = “너무 …해서 ∼하다”<br>&nbsp;&nbsp;so <b>hot</b> that <b>I can't eat it</b> ✅<br>· 마지막 <b>it</b>을 빠뜨리면 안 돼요! ‘그것을(수프를)’ 못 먹는다는 뜻이라 목적어가 꼭 필요해요.<br>· <b>too</b>는 that과 짝을 이루지 않아요 ( <s>too hot that</s> ✗ ). too는 <b>too ~ to</b> 와 짝이에요.<br>· <b>so ~ so</b> 도 안 돼요. so의 짝은 언제나 <b>that</b>! 🍲"},
+{"src":C6,"q":"우리말을 영어로 바르게 옮긴 것을 고르세요.<br><br><b>그녀는 너무 피곤해서 즉시 잠들었다.</b>","choices":["She is so tired that she fell asleep immediately.","She is so tired that she fell asleep immediate.","She is too tired that she fell asleep immediately.","She is so tired she fell that asleep immediately."],"answer":"She is so tired that she fell asleep immediately.","exp":"정답은 <b>She is so tired that she fell asleep immediately.</b> ✅<br>· 패턴 쓰기 4번이에요. 배열은 잘했으니 <b>낱말 형태</b>만 확인해요!<br>· <b>immediate</b>(즉각적인)는 형용사, <b>immediately</b>(즉시)는 부사예요.<br>&nbsp;&nbsp;→ ‘잠들었다(fell asleep)’라는 <b>동사</b>를 꾸며 주니까 <b>-ly 부사</b>가 맞아요 ✅<br>· <b>fall asleep</b> = 잠들다 (fall의 과거형이 <b>fell</b>) 😴<br>· that은 <b>so 바로 다음 덩어리 앞</b>에 와야 해요. 문장 중간에 끼우면 안 돼요!"},
+{"src":C6,"pass":PG,"q":"빈칸에 알맞은 것을 고르세요.<br><br>Salep makes Turkish ice cream ______.<span class='kr'>(살렙은 터키 아이스크림을 딱딱하게 만든다.)</span>","choices":["hard","hardly","hardness","a hard"],"answer":"hard","exp":"정답은 <b>hard</b> ✅<br>· <b>make + 목적어 + 형용사</b> 구조라서 마지막 자리에는 <b>형용사</b>가 와야 해요!<br>&nbsp;&nbsp;makes [ Turkish ice cream ] [ <b>hard</b> ] = 터키 아이스크림을 <b>딱딱하게</b> 만든다 ✅<br>· <b>hardly</b>는 ‘거의 ∼않다’라는 <b>완전히 다른 뜻</b>이에요! -ly가 붙었다고 ‘딱딱하게’가 되지 않아요 ⚠️<br>· hardness는 ‘단단함’이라는 <b>명사</b>라 이 자리에 못 와요.<br>· 본문 문장과 짝으로 외워요 👉 It makes Turkish ice cream <b>hard and thick</b>. 🧊"},
+{"src":C6,"q":"빈칸에 알맞은 것을 고르세요.<br><br>The book was so ______ that I stopped reading it.<span class='kr'>(그 책은 너무 지루해서 나는 읽기를 멈췄다.)</span>","choices":["boring","bored","bore","boredly"],"answer":"boring","exp":"정답은 <b>boring</b> ✅<br>· 지루함을 <b>주는 쪽</b>은 <b>책</b>이에요. 주는 쪽에는 <b>-ing</b>를 써요!<br>&nbsp;&nbsp;→ The book is <b>boring</b>. (그 책은 지루하다) ✅<br>&nbsp;&nbsp;→ I am <b>bored</b>. (나는 지루함을 느낀다) ✅<br>· 주어가 <b>사물</b>이면 -ing, <b>사람</b>이면 -ed — 이 한 줄만 기억하면 돼요!<br>· 같은 짝: interesting/interested, exciting/excited, surprising/surprised 📚"},
+{"src":C6,"q":"빈칸에 알맞은 것을 고르세요.<br><br>I am really ______ about the school trip.<span class='kr'>(나는 수학여행 때문에 정말 신이 난다.)</span>","choices":["excited","exciting","excite","excitedly"],"answer":"excited","exp":"정답은 <b>excited</b> ✅<br>· 신남을 <b>느끼는 쪽</b>은 <b>나(I)</b>예요. 사람이 느끼면 <b>-ed</b>! ✅<br>&nbsp;&nbsp;→ I am <b>excited</b>. (나는 신이 난다)<br>&nbsp;&nbsp;→ The trip is <b>exciting</b>. (그 여행은 신난다)<br>· be동사 뒤에는 <b>형용사</b>가 오니까 동사원형 excite는 안 돼요.<br>· 💡 확인법: <b>주어가 사람이면 -ed</b>, <b>주어가 사물이면 -ing</b> 🎒"},
+{"src":C6,"pass":PG,"q":"빈칸 (A)와 (B)에 알맞은 것을 고르세요.<br><br><i>Maras dondurmasi</i> is __(A)__ thick __(B)__ sometimes it's eaten using a knife and fork.<span class='kr'>(마라스 돈두르마시는 너무 걸쭉해서 가끔 나이프와 포크로 먹는다.)</span>","choices":["(A) so　(B) that","(A) too　(B) that","(A) so　(B) so","(A) very　(B) and"],"answer":"(A) so　(B) that","exp":"정답은 <b>(A) so　(B) that</b> ✅<br>· 본문에 그대로 나오는 문장이에요 👉 is <b>so</b> thick <b>that</b> sometimes it's eaten using a knife and fork!<br>· 공식을 다시 그려 봐요 👇<br>&nbsp;&nbsp;<b>so</b> + [형용사] + <b>that</b> + [주어 + 동사]<br>&nbsp;&nbsp;↑너무　　↑thick　　↑그래서　↑it's eaten…<br>· <b>so의 짝은 언제나 that</b>이에요. too나 very는 that과 짝이 될 수 없어요 ⚠️<br>· 뜻은 “너무 …해서 ∼하다”로 <b>원인 → 결과</b>를 이어 주는 표현이에요 🔗"},
+{"src":C6,"q":"빈칸에 알맞은 것을 고르세요.<br><br>This ______ performance makes the ice cream experience special.<span class='kr'>(이 재미있는 공연은 아이스크림 경험을 특별하게 만든다.)</span>","choices":["entertaining","entertained","entertain","entertainment"],"answer":"entertaining","exp":"정답은 <b>entertaining</b> ✅<br>· <b>performance(공연)</b>는 재미를 <b>주는 쪽</b>이죠? 주는 쪽에는 <b>-ing</b> ✅<br>· 본문에도 그대로 나와요 👉 This <b>entertaining</b> performance makes for an even more memorable ice cream experience.<br>· <b>entertaining</b> = 재미있는, 즐겁게 해 주는 (Comprehension 3번에서 <b>enjoyable</b>과 같은 뜻이라고 나왔죠!)<br>· entertainment는 ‘오락’이라는 <b>명사</b>라 performance 앞에 올 수 없어요 🎪"},
+{"src":C6,"q":"다음 중 어법상 <u>어색한</u> 문장을 고르세요.","choices":["The game makes me exciting.","The game makes me excited.","The game is exciting.","I am excited about the game."],"answer":"The game makes me exciting.","exp":"정답(어색한 문장)은 <b>The game makes me exciting.</b> ✗<br>· 이렇게 쓰면 “그 경기가 <b>나를 남들에게 신나는 사람으로</b> 만든다”라는 이상한 뜻이 돼요 😅<br>· 신남을 <b>느끼는</b> 건 나니까 → <b>The game makes me excited.</b> ✅<br>· 나머지는 모두 맞아요.<br>&nbsp;&nbsp;· The game is <b>exciting</b>. (경기가 신남을 준다) ✅<br>&nbsp;&nbsp;· I am <b>excited</b> about the game. (내가 신남을 느낀다) ✅<br>· 🎉 6영역 정리 두 줄!<br>&nbsp;&nbsp;① <b>사람이 느끼면 -ed, 사물이 주면 -ing</b><br>&nbsp;&nbsp;② <b>so 뒤엔 형용사, that 뒤엔 완전한 문장</b><br>· 여기까지 왔으면 Unit 02는 완전 정복이에요! 정말 잘했어요 🍦"}
+];
+
+var SECTIONS = [
+  { name: "1영역 · 문맥 속 단어 고르기",        start: 0,  end: 10, cards: [C1] },
+  { name: "2영역 · 글의 목적·주제 찾기",        start: 10, end: 20, cards: [C2] },
+  { name: "3영역 · 본문에서 근거 찾기",         start: 20, end: 30, cards: [C3] },
+  { name: "4영역 · 공통점·차이점 비교하기",     start: 30, end: 40, cards: [C4] },
+  { name: "5영역 · 본문 문장 영작하기",         start: 40, end: 50, cards: [C5] },
+  { name: "6영역 · 패턴 문장 (make / so~that)", start: 50, end: 60, cards: [C6] }
+];
+var NSEC = SECTIONS.length;
+function secIndex(i) {
+  for (var s = 0; s < NSEC; s++) { if (i < SECTIONS[s].end) return s; }
+  return NSEC - 1;
+}
+
+/* ══════ 카드가 나오는 문항 위치 (카드 → 문제 10개 → 카드 → 문제 10개 …) ══════ */
+var CARD_AT = { 0: C1, 10: C2, 20: C3, 30: C4, 40: C5, 50: C6 };
+
+/* ══════ 정답 위치 균등 분산 셔플 (영역별로 따로 분산) ══════ */
+function shuffleArr(arr) {
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function balancedAssign(n, k) {
+  var pool = [];
+  var base = Math.floor(n / k);
+  for (var p = 0; p < k; p++) { for (var c = 0; c < base; c++) pool.push(p); }
+  var remainder = n - pool.length;
+  var extraPositions = shuffleArr([0, 1, 2, 3]).slice(0, remainder);
+  extraPositions.forEach(function (p) { pool.push(p); });
+  return shuffleArr(pool);
+}
+(function prepareShuffledChoices() {
+  SECTIONS.forEach(function (sec) {
+    var mcqIdx = [];
+    for (var idx = sec.start; idx < sec.end; idx++) { mcqIdx.push(idx); }
+    var targetPositions = balancedAssign(mcqIdx.length, 4);
+    mcqIdx.forEach(function (idx, mi) {
+      var q = ALL[idx];
+      var shuffled = shuffleArr(q.choices);
+      var curPos = shuffled.indexOf(q.answer);
+      var target = targetPositions[mi];
+      var tmp = shuffled[target]; shuffled[target] = shuffled[curPos]; shuffled[curPos] = tmp;
+      q.shuffled = shuffled;
+    });
+  });
+})();
+
+/* ══════ 진행 상태 ══════ */
+var studentName = "";
+var current = 0;
+var answersLog = new Array(ALL.length).fill(null);
+var elapsed = [0, 0, 0, 0, 0, 0];
+var sent = [false, false, false, false, false, false];
+var lastTick = 0;
+var curSec = 0;
+var cardsShown = {};
+var pendingCard = 0;
+
+/* ══════ 진행 자동 저장 ══════ */
+var SAVE_KEY = "clinic-oay-0823";
+function saveState() {
+  try {
+    localStorage.setItem(SAVE_KEY, JSON.stringify({
+      v: 1, name: studentName, current: current, log: answersLog, elapsed: elapsed, sent: sent,
+      cards: cardsShown,
+      choices: ALL.map(function (q) { return q.shuffled || null; })
+    }));
+  } catch (e) {}
+}
+function loadState() {
+  try {
+    var s = JSON.parse(localStorage.getItem(SAVE_KEY));
+    return (s && s.v === 1 && s.name && s.log) ? s : null;
+  } catch (e) { return null; }
+}
+function clearState() { try { localStorage.removeItem(SAVE_KEY); } catch (e) {} }
+
+function show(id) {
+  ["start-card", "resume-card", "cards-card", "quiz-card", "sec-result-card"].forEach(function (c) {
+    document.getElementById(c).classList.toggle("hidden", c !== id);
+  });
+  if (id === "start-card") refreshSectionButtons();
+  window.scrollTo(0, 0);
+}
+
+/* ══════ 영역 완료 여부 ══════ */
+function secDone(si) {
+  var s = SECTIONS[si];
+  for (var i = s.start; i < s.end; i++) { if (!answersLog[i]) return false; }
+  return true;
+}
+function firstUndoneSec() {
+  for (var i = 0; i < NSEC; i++) { if (!secDone(i)) return i; }
+  return -1;
+}
+function refreshSectionButtons() {
+  var doneList = [];
+  for (var si = 0; si < NSEC; si++) {
+    var btn = document.getElementById("start-s" + (si + 1));
+    if (!btn) continue;
+    var done = secDone(si);
+    btn.classList.toggle("done", done);
+    if (done) doneList.push(si + 1);
+  }
+  var note = document.getElementById("sec-done-note");
+  if (note) {
+    note.textContent = doneList.length
+      ? "✓ " + doneList.join("영역, ") + "영역은 이미 다 풀었어요 (다시 눌러 복습할 수 있어요)"
+      : "";
+  }
+}
+
+/* ══════ 카드 → 문제 10개 순서로 진행 ══════ */
+function step() {
+  var si = secIndex(current);
+  curSec = si;
+  if (CARD_AT[current] && !cardsShown[current]) { showCardScreen(current); }
+  else { show("quiz-card"); showQuestion(); }
+}
+function showCardScreen(i) {
+  pendingCard = i;
+  var sec = SECTIONS[curSec];
+  var title = CARD_AT[i];
+  var pos = sec.cards.indexOf(title) + 1;
+  document.getElementById("card-num").textContent = "개념 카드 " + pos + " / " + sec.cards.length;
+  document.getElementById("card-sec").textContent = sec.name.split(" · ")[0];
+  document.getElementById("card-bar").style.width = (pos / sec.cards.length * 100) + "%";
+  document.getElementById("cardbox").innerHTML = "<h2>" + title + "</h2>" + (TIPS[title] || "");
+  show("cards-card");
+}
+document.getElementById("card-next").addEventListener("click", function () {
+  cardsShown[pendingCard] = true;
+  saveState();
+  show("quiz-card");
+  showQuestion();
+});
+document.getElementById("card-skip").addEventListener("click", function () {
+  cardsShown[pendingCard] = true;
+  saveState();
+  show("quiz-card");
+  showQuestion();
+});
+
+/* ══════ 시작 (영역 선택) / 이어하기 ══════ */
+var nameInput = document.getElementById("name-input");
+var secBtns = [].slice.call(document.querySelectorAll(".sec-start"));
+function syncNameGate() {
+  var ok = nameInput.value.trim().length > 0;
+  secBtns.forEach(function (b) { b.disabled = !ok; });
+}
+nameInput.addEventListener("input", syncNameGate);
+nameInput.addEventListener("keydown", function (e) {
+  if (e.key === "Enter" && nameInput.value.trim()) secBtns[0].click();
+});
+
+function startSection(si) {
+  var typed = nameInput.value.trim();
+  if (!typed) { nameInput.focus(); return; }
+  studentName = typed;
+  var s = SECTIONS[si];
+  for (var i = s.start; i < s.end; i++) { answersLog[i] = null; }
+  elapsed[si] = 0;
+  sent[si] = false;
+  s.cards.forEach(function (title) {
+    Object.keys(CARD_AT).forEach(function (k) { if (CARD_AT[k] === title) delete cardsShown[k]; });
+  });
+  current = s.start;
+  curSec = si;
+  lastTick = Date.now();
+  saveState();
+  step();
+}
+secBtns.forEach(function (b) {
+  b.addEventListener("click", function () { startSection(parseInt(b.getAttribute("data-sec"), 10)); });
+});
+
+var savedState = loadState();
+function applySaved(s) {
+  studentName = s.name;
+  current = s.current;
+  answersLog = (s.log || []).slice(0, ALL.length);
+  while (answersLog.length < ALL.length) answersLog.push(null);
+  elapsed = s.elapsed || [];
+  while (elapsed.length < NSEC) elapsed.push(0);
+  sent = s.sent || [];
+  while (sent.length < NSEC) sent.push(false);
+  cardsShown = s.cards || {};
+  if (s.choices) {
+    ALL.forEach(function (q, i) { if (s.choices[i]) q.shuffled = s.choices[i]; });
+  }
+}
+if (savedState && savedState.log && savedState.log.some(function (l) { return !!l; })) {
+  var doneCnt = savedState.log.filter(function (l) { return !!l; }).length;
+  document.getElementById("resume-info").textContent =
+    savedState.name + " · " + doneCnt + "문제까지 푼 기록이 있어요. 이어서 풀까요?";
+  show("resume-card");
+} else {
+  syncNameGate();
+}
+document.getElementById("resume-btn").addEventListener("click", function () {
+  applySaved(savedState);
+  nameInput.value = studentName;
+  lastTick = Date.now();
+  curSec = secIndex(Math.min(current, ALL.length - 1));
+  var prevSec = current > 0 ? secIndex(current - 1) : -1;
+  if (prevSec >= 0 && current === SECTIONS[prevSec].end) {
+    showSectionResult(prevSec);
+  } else {
+    step();
+  }
+});
+document.getElementById("restart-btn").addEventListener("click", function () {
+  clearState();
+  answersLog = new Array(ALL.length).fill(null);
+  elapsed = [0, 0, 0, 0, 0, 0]; sent = [false, false, false, false, false, false]; cardsShown = {}; current = 0;
+  nameInput.value = "";
+  syncNameGate();
+  show("start-card");
+});
+document.getElementById("pick-sec-btn").addEventListener("click", function () {
+  nameInput.value = studentName;
+  syncNameGate();
+  show("start-card");
+});
+
+/* ══════ 문제 표시 ══════ */
+var CIRCLED = ["①", "②", "③", "④"];
+function showQuestion() {
+  var q = ALL[current];
+  var si = secIndex(current);
+  curSec = si;
+  var sec = SECTIONS[si];
+  document.getElementById("prog-num").textContent =
+    sec.name.split(" · ")[0] + "  ·  " + (current - sec.start + 1) + " / " + (sec.end - sec.start);
+  document.getElementById("prog-pct").textContent = "전체 " + Math.round(current / ALL.length * 100) + "%";
+  document.getElementById("bar-fill").style.width = ((current - sec.start) / (sec.end - sec.start) * 100) + "%";
+  document.getElementById("srctag").textContent = q.src;
+  var pbox = document.getElementById("passagebox");
+  if (q.pass) { pbox.innerHTML = q.pass; pbox.classList.remove("hidden"); }
+  else { pbox.innerHTML = ""; pbox.classList.add("hidden"); }
+  document.getElementById("tipinner").innerHTML = "<b>" + q.src + "</b><br>" + (TIPS[q.src] || "");
+  document.getElementById("tipbox").open = false;
+  document.getElementById("qtext").innerHTML = "Q" + (current + 1) + ". " + q.q;
+  var box = document.getElementById("choices");
+  box.innerHTML = "";
+  q.shuffled.forEach(function (c, i) {
+    var b = document.createElement("button");
+    b.className = "choice";
+    b.innerHTML = '<span class="num">' + CIRCLED[i] + "</span>" + c;
+    b.addEventListener("click", function () { pick(c); });
+    box.appendChild(b);
+  });
+  lastTick = Date.now();
+  window.scrollTo(0, 0);
+}
+
+document.addEventListener("keydown", function (e) {
+  if (document.getElementById("quiz-card").classList.contains("hidden")) return;
+  var q = ALL[current];
+  if (!q) return;
+  var n = parseInt(e.key, 10);
+  if (n >= 1 && n <= q.shuffled.length) pick(q.shuffled[n - 1]);
+});
+
+var locked = false;
+function pick(choice) {
+  if (locked) return; locked = true;
+  var q = ALL[current];
+  var si = secIndex(current);
+  var ok = (choice === q.answer);
+  answersLog[current] = { no: current + 1, ok: ok, chosen: choice, answer: q.answer };
+  elapsed[si] += Math.min(180, Math.round((Date.now() - lastTick) / 1000));
+  current++;
+  saveState();
+  setTimeout(function () {
+    locked = false;
+    if (current === SECTIONS[si].end) showSectionResult(si);
+    else step();
+  }, 250);
+}
+
+/* ══════ 영역 결과 ══════ */
+function secStats(si) {
+  var sec = SECTIONS[si];
+  var slice = answersLog.slice(sec.start, sec.end).filter(function (l) { return !!l; });
+  var score = slice.filter(function (l) { return l.ok; }).length;
+  var wrong = slice.filter(function (l) { return !l.ok; }).map(function (l) { return l.no; });
+  return { slice: slice, score: score, total: sec.end - sec.start, wrong: wrong };
+}
+function sectionMsg(si) {
+  var st = secStats(si);
+  return "[영핏 Unit 02 오답 클리닉 " + (si + 1) + "/" + NSEC + " 결과]\n학생: " + studentName +
+         "\n영역: " + SECTIONS[si].name +
+         "\n점수: " + st.score + "/" + st.total +
+         "\n풀이 시간: " + Math.max(1, Math.round(elapsed[si] / 60)) + "분" +
+         "\n틀린 문항: " + (st.wrong.length ? st.wrong.join(", ") : "없음 👏") +
+         "\n- 영핏 지나티처";
+}
+function totalMsg() {
+  var parts = SECTIONS.map(function (s, si) {
+    var st = secStats(si);
+    return (si + 1) + "영역 " + st.score + "/" + st.total;
+  });
+  var done = answersLog.filter(function (l) { return !!l; });
+  var totalScore = done.filter(function (l) { return l.ok; }).length;
+  var allWrong = done.filter(function (l) { return !l.ok; }).map(function (l) { return l.no; });
+  return "[영핏 Unit 02 오답 클리닉 최종 결과]\n학생: " + studentName +
+         "\n퀴즈: 오아윤 Unit 02 독해·영작 클리닉 (60문항)" +
+         "\n" + parts.join(" / ") +
+         "\n총점: " + totalScore + "/" + ALL.length +
+         "\n틀린 문항: " + (allWrong.length ? allWrong.join(", ") : "없음 👏") +
+         "\n- 영핏 지나티처";
+}
+function copyText(btn, text, doneLabel) {
+  navigator.clipboard.writeText(text).then(function () {
+    btn.textContent = doneLabel;
+  }).catch(function () {
+    prompt("아래 내용을 길게 눌러 복사하세요", text);
+  });
+}
+function plain(s) { return String(s).replace(/<[^>]*>/g, ""); }
+
+function showSectionResult(si) {
+  var st = secStats(si);
+  var allDone = firstUndoneSec() === -1;
+  document.getElementById("sec-result-title").textContent =
+    allDone ? "모든 영역 완료! 정말 수고했어요 🎉" : (si + 1) + "영역 완료! 잘했어요 👏";
+  document.getElementById("sec-score").textContent = st.score + " / " + st.total;
+  document.getElementById("sec-wrong").textContent =
+    st.wrong.length ? "틀린 문항: " + st.wrong.join(", ") : "이 영역 전부 정답! 최고예요! 🎉";
+
+  var copyBtn = document.getElementById("sec-copy-btn");
+  copyBtn.textContent = (si + 1) + "영역 결과 복사 (카톡용)";
+  copyBtn.onclick = function () { copyText(copyBtn, sectionMsg(si), "복사 완료! 카톡에 붙여넣기 하세요 ✓"); };
+
+  var nextBtn = document.getElementById("next-sec-btn");
+  var nextSi = firstUndoneSec();
+  if (allDone) {
+    nextBtn.classList.add("hidden");
+    var totalScore = answersLog.filter(function (l) { return l && l.ok; }).length;
+    document.getElementById("total-block").classList.remove("hidden");
+    document.getElementById("total-score").textContent = totalScore + " / " + ALL.length;
+    document.getElementById("total-detail").textContent =
+      SECTIONS.map(function (s, idx) { var t = secStats(idx); return (idx + 1) + "영역 " + t.score + "/" + t.total; }).join("  ·  ");
+    var totalBtn = document.getElementById("total-copy-btn");
+    totalBtn.onclick = function () { copyText(totalBtn, totalMsg(), "복사 완료! 카톡에 붙여넣기 하세요 ✓"); };
+  } else {
+    nextBtn.classList.remove("hidden");
+    document.getElementById("total-block").classList.add("hidden");
+    nextBtn.textContent = "쉬었다가 " + (nextSi + 1) + "영역 개념 카드 보기 →";
+    nextBtn.onclick = function () { current = SECTIONS[nextSi].start; curSec = nextSi; lastTick = Date.now(); saveState(); step(); };
+  }
+
+  var expBox = document.getElementById("sec-explanations");
+  expBox.innerHTML = "";
+  st.slice.forEach(function (log) {
+    var q = ALL[log.no - 1];
+    var d = document.createElement("div");
+    d.className = "exp" + (log.ok ? "" : " wrong");
+    var ansLine = log.ok ? "" : '<span class="ans-line">내가 고른 답: ' + plain(log.chosen) + " → 정답: " + plain(q.answer) + "</span>";
+    d.innerHTML = '<div class="exp-head"><b>Q' + log.no + " " +
+      (log.ok ? "정답! ✓" : "오답 - 다시 보기") + "</b></div>" + ansLine + q.exp;
+    expBox.appendChild(d);
+  });
+
+  if (!sent[si]) {
+    sent[si] = true;
+    saveState();
+    engfitSubmit({
+      quizId: "clinic-oay-0823-p" + (si + 1),
+      quizTitle: "오아윤 Unit 02 독해·영작 클리닉 " + (si + 1) + "영역",
+      student: studentName,
+      score: st.score,
+      total: st.total,
+      wrong: st.wrong,
+      durationSec: elapsed[si],
+      detail: st.slice
+    });
+  }
+  show("sec-result-card");
+}
+</script>
+</body>
+</html>
